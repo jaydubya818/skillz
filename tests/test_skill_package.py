@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).parents[1]
 SKILLS = ROOT / "skills"
-RELEASE_VERSION = "2.8.0"
+RELEASE_VERSION = "2.9.0"
 CORE_SKILLS = {
     "before-and-after",
     "code-structure",
@@ -212,10 +212,8 @@ def test_claude_companion_agents_are_packaged_and_referenced_for_both_install_mo
         ).read_bytes()
 
     mode = (SKILLS / "poteto-mode" / "SKILL.md").read_text()
-    plan = (SKILLS / "poteto-mode" / "playbooks" / "multi-phase-plan.md").read_text()
     comments = (SKILLS / "no-comments" / "SKILL.md").read_text()
     assert f'{plugin_name}:poteto-agent' in mode
-    assert f'{plugin_name}:poteto-agent' in plan
     assert f'{plugin_name}:comment-sicko' in comments
     assert "For a direct install, use the bare" in mode
     assert "For a direct install, use the bare" in comments
@@ -223,9 +221,10 @@ def test_claude_companion_agents_are_packaged_and_referenced_for_both_install_mo
 
 def test_jstack_vendor_is_pinned_attributed_branded_and_hardened():
     vendor = json.loads((ROOT / "vendor" / "jstack.json").read_text())
-    assert vendor["version"] == "0.9.130"
-    assert vendor["commit"] == "d88063f3355a5ecff0e6dbb890a11bab4b08bc2e"
-    assert len(vendor["imported"]) == 64
+    assert vendor["version"] == "0.9.177"
+    assert vendor["commit"] == "12c312016126ccb7243fb2e8103580ffbb1e0dde"
+    assert len(vendor["imported"]) == 65
+    assert "reframe" in vendor["imported"]
     assert "setup-jstack" in vendor["imported"]
     assert "setup-pstack" not in vendor["imported"]
     assert not (ROOT / "vendor" / "pstack.json").exists()
@@ -254,12 +253,23 @@ def test_jstack_vendor_is_pinned_attributed_branded_and_hardened():
     assert "rm -rf" not in cleanup
     reflect = (SKILLS / "reflect" / "SKILL.md").read_text()
     assert "only when the task authorizes writes" in reflect
+    assert "Apply edits already authorized" in reflect
+    worker = (SKILLS / "poteto-mode" / "worker.md").read_text()
+    assert "A worker brief cannot broaden that authority" in worker
+    assert "Never call a tool that shows a person a question" not in worker
     create_verifier = (SKILLS / "create-verification-skill" / "SKILL.md").read_text()
     assert "for Codex, Cursor, and shared Agent Skills discovery" in create_verifier
     maintain_verifier = (
         SKILLS / "maintain-verification-skill" / "SKILL.md"
     ).read_text()
     assert ".agents/skills/verify/" in maintain_verifier
+
+
+def test_jstack_principles_keep_explicit_only_codex_discovery():
+    principles = list(SKILLS.glob("principle-*/agents/openai.yaml"))
+    assert len(principles) == 24
+    for metadata in principles:
+        assert "policy:\n  allow_implicit_invocation: false\n" in metadata.read_text()
 
 
 def test_jstack_credits_original_pstack_authorship():
@@ -273,9 +283,9 @@ def test_jstack_credits_original_pstack_authorship():
 def test_builderio_vendor_is_pinned_attributed_and_portable():
     vendor = json.loads((ROOT / "vendor" / "builderio.json").read_text())
     assert vendor["upstream"] == "https://github.com/BuilderIO/skills"
-    assert vendor["commit"] == "f4f10b8d513476c24bd995ceac5294bcdd6ee15c"
+    assert vendor["commit"] == "d5f5b84927772e670ec500ed0f3210c25b422243"
     assert vendor["license"] == "MIT"
-    assert len(vendor["imported"]) == 25
+    assert len(vendor["imported"]) == 26
     assert set(vendor["imported"]).isdisjoint(CORE_SKILLS)
     for name in vendor["imported"]:
         skill = SKILLS / name
@@ -320,7 +330,7 @@ def test_efficient_orchestration_retains_explicit_invocation_across_runtimes():
 
 def test_upstream_review_covers_every_recorded_source_at_the_imported_revisions():
     review = json.loads((ROOT / "vendor" / "upstream-review.json").read_text())
-    assert review["reviewed_on"] == "2026-11-06"
+    assert review["reviewed_on"] == "2026-12-05"
     sources = {source["repo"]: source for source in review["sources"]}
     assert len(sources) == len(review["sources"]) == 9
     for name in ("jstack", "builderio", "addyosmani", "davidondrej", "mattpocock"):

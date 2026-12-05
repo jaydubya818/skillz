@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: David Ondrej and Skillz contributors
   source: davidondrej/skills
-  source-commit: 8aa01cf45110ae378bdf5c319cd41ac8fdbdf448
+  source-commit: b73cd99980e300e7070c00a7b32280189ffb40cb
   adaptation: curated-rewrite
   owner: software-factory
   risk: medium

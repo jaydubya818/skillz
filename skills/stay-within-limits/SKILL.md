@@ -1,12 +1,12 @@
 ---
 name: stay-within-limits
-description: "Check host usage limits between bounded waves of long-running work."
+description: "Check usage limits between bounded work batches."
 license: MIT
 compatibility: "Works in Claude Code, Codex, Cursor, and Agent Skills-compatible harnesses when the required host tools are available."
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: low
   capabilities: builderio,usage-governance

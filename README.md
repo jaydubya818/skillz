@@ -13,37 +13,39 @@ created by Lauren Tan and released under the MIT license. This repository is a
 cross-runtime port. The Jstack name identifies this repository's integration
 and safety work. It does not replace pstack's authorship.
 
-The collection also includes a reviewed, pinned import of 25 skills from
+The collection also includes a reviewed, pinned import of 26 skills from
 [`BuilderIO/skills`](https://github.com/BuilderIO/skills). They cover agent
 review, model orchestration, Agent-Native apps, visual planning and editing,
 WebMCP, and experimental software-factory workflows.
 
-The collection also adapts seven production engineering skills from
+The collection also adapts eight production engineering skills from
 [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills), covering
 API contracts, CI/CD, migrations, UI quality, observability, performance, and
-security. The [selection review](docs/ADDYOSMANI_REVIEW.md) accounts for all 25
+security. The [selection review](docs/ADDYOSMANI_REVIEW.md) accounts for all 26
 upstream skills and explains the corrections and overlap decisions.
 
 Five focused workflows from
 [`davidondrej/skills`](https://github.com/davidondrej/skills) add session handoffs,
 decision records, product assumption checks, read-only database access planning,
 and verified instructions for teammates. The
-[selection review](docs/DAVIDONDREJ_REVIEW.md) accounts for all 62 upstream skills.
+[selection review](docs/DAVIDONDREJ_REVIEW.md) accounts for the 52 current
+upstream skills and the retained historical adaptation.
 
-All 39 workflows from [`mattpocock/skills`](https://github.com/mattpocock/skills)
+All 40 workflows from [`mattpocock/skills`](https://github.com/mattpocock/skills)
 use distinct `mattpocock-` names. They cover engineering, planning, learning,
-writing, and setup. The [source review](docs/LAUREN_MATT_REVIEW_2026-11-06.md)
-lists every local name and confirms Lauren's upstream revisions are current.
+writing, and setup. The [original review](docs/LAUREN_MATT_REVIEW_2026-11-06.md)
+lists the first 39 names. The [December review](docs/BUILDER_MATT_REFRESH_2026-12-05.md)
+records the new documentation workflow and current revisions.
 
-This repository packages 148 skills behind one canonical `skills/` tree:
+This repository packages 152 skills behind one canonical `skills/` tree:
 
 - 8 core delivery, architecture, evidence, review, and writing skills
-- 40 Jstack workflows for planning, implementation, review, and operations
+- 41 Jstack workflows for planning, implementation, review, and operations
 - 24 Jstack engineering principles
-- 25 Builder.io and Agent-Native workflows
-- 7 adapted Addy Osmani production engineering workflows
+- 26 Builder.io and Agent-Native workflows
+- 8 adapted Addy Osmani production engineering workflows
 - 5 adapted David Ondrej continuity, decision, and access workflows
-- 39 namespaced Matt Pocock workflows with their supporting resources
+- 40 namespaced Matt Pocock workflows with their supporting resources
 
 Every skill uses portable
 [Agent Skills](https://agentskills.io/specification) frontmatter. Claude Code,
@@ -54,12 +56,32 @@ governance metadata stays inside the standard `metadata` map.
 This is a mixed-source collection. Read [Licensing and attribution](LICENSES.md)
 before redistributing an individual skill.
 
-The [October 25 upstream review](docs/UPSTREAM_REFRESH_2026-10-25.md) records
-the seven checked source repositories, current revisions, all 11 new Jstack
-skills, retained local fixes, and deferred original-source additions. Source
-hashes and license receipts are in [vendor/upstream-review.json](vendor/upstream-review.json).
+The [December 5 source review](docs/UPSTREAM_REFRESH_2026-12-05.md) checks all
+nine recorded sources and records the additions, retained adaptations, source
+revisions, and validation. Exact source hashes and license receipts are in
+[vendor/upstream-review.json](vendor/upstream-review.json).
 
-## New in 2.8.0
+## New in 2.9.0
+
+The collection grows from 148 to 152 skills. Eight source repositories have
+advanced; Vercel's before-and-after source is unchanged.
+
+| Skill | Purpose |
+| --- | --- |
+| [`accessibility-engineering`](skills/accessibility-engineering/SKILL.md) | Audit an existing interface and fix verified accessibility barriers. |
+| [`remix`](skills/remix/SKILL.md) | Recreate a website effect in original code, with local output or an authorized Design route. |
+| [`reframe`](skills/reframe/SKILL.md) | Revisit the problem statement when the current framing blocks progress. |
+| [`mattpocock-perfect-docs`](skills/mattpocock-perfect-docs/SKILL.md) | Audit documentation against source code. Upstream marks this workflow experimental. |
+
+Jstack advances to 0.9.177 with stronger PR watcher behavior and updated
+planning, transcript, and worktree helpers. Imports now retain explicit-only
+Codex policies and validate transformations before replacing existing packages.
+The catalog records a retained skill's actual historical source revision when
+its upstream removes it. Curated engineering guidance adds current UI, CI,
+performance, and security corrections. The writing cleanup skill is shorter
+while retaining all 28 numbered rules.
+
+## Added in 2.8.0
 
 | Skill | Purpose |
 | --- | --- |
@@ -168,7 +190,7 @@ For non-trivial software-factory work:
 5. Treat publication, merge, deployment, destructive cleanup, external
    communication, and spending as separate authority boundaries.
 
-Do not preload all 148 skills. Descriptions are the routing layer; the selected
+Do not preload all 152 skills. Descriptions are the routing layer; the selected
 `SKILL.md` files are the execution layer.
 
 ## Choose an installation
@@ -454,6 +476,7 @@ propose an action that requires approval in the current task.
 | Skill | Risk | Purpose and activation |
 | --- | --- | --- |
 | [`an`](skills/an/SKILL.md) | Medium | Open and operate explicitly granted Agent-Native workspace apps through Dispatch MCP. |
+| [`remix`](skills/remix/SKILL.md) | Medium | Recreate a website effect in original code; keep output local unless the task authorizes Design. |
 | [`rewind`](skills/rewind/SKILL.md) | High | Retrieve a bounded range of local Clips Rewind context without exposing archive paths or uploading local frames. |
 | [`turn-into-app`](skills/turn-into-app/SKILL.md) | High | Convert a visible workflow, project, skill, thread, or spreadsheet into a verified Agent-Native app or Builder handoff. |
 | [`visual-edit`](skills/visual-edit/SKILL.md) | High | Open a running local app in Agent-Native Design, collect visual edits, and apply them back through explicit consent and conflict checks. |
@@ -488,6 +511,7 @@ recovery, and notifications remain separate gates.
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Low | Trace what a change could break outside the diff and prove the key safety assumption with executable evidence. |
 | [`figure-it-out`](skills/figure-it-out/SKILL.md) | Medium | Design an auditable playbook for a migration, large multi-part change, or novel task when no narrower workflow fits. |
 | [`how`](skills/how/SKILL.md) | Low | Explain runtime flow, ownership, layering, and subsystem architecture. Use for “how does this work?” or “where should this live?” |
+| [`reframe`](skills/reframe/SKILL.md) | Low | Re-examine a blocked problem and propose a more useful framing. |
 | [`teach`](skills/teach/SKILL.md) | Low | Combine `how` and `why` into one plain-language explanation that builds a usable mental model. |
 | [`why`](skills/why/SKILL.md) | Low | Recover design rationale from source history, issues, documents, chat, observability, and analytics, then return a cited explanation. |
 
@@ -535,7 +559,7 @@ recovery, and notifications remain separate gates.
 | [`setup-jstack`](skills/setup-jstack/SKILL.md) | Medium | Configure confirmed model choices for Jstack roles. Claude-specific model overrides remain optional and explicit. |
 | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Low | Keep a TSV decision trail for long-running work, recording what changed, why, evidence, and result. Commit it only when a reviewer needs it. |
 
-### Jstack engineering principles: 23 skills
+### Jstack engineering principles: 24 skills
 
 These are focused reasoning aids. They should be loaded when the situation
 matches, not injected into every task.
@@ -570,6 +594,7 @@ matches, not injected into every task.
 
 | Skill | Reach for it when |
 | --- | --- |
+| [accessibility-engineering](skills/accessibility-engineering/SKILL.md) | Auditing an existing interface for verified accessibility barriers. |
 | [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Defining a public contract, compatible evolution, or duplicate-safe mutation. |
 | [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Creating pipeline checks or controlled artifact promotion. |
 | [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | Moving consumers or persistent data across releases. |
@@ -596,9 +621,9 @@ requires loading the whole collection or starting the full lifecycle.
 
 ## Builder.io provenance and portability
 
-The collection imports 25 skills from
+The collection imports 26 skills from
 [`BuilderIO/skills`](https://github.com/BuilderIO/skills) at commit
-[`f4f10b8d513476c24bd995ceac5294bcdd6ee15c`](https://github.com/BuilderIO/skills/commit/f4f10b8d513476c24bd995ceac5294bcdd6ee15c).
+[`d5f5b84927772e670ec500ed0f3210c25b422243`](https://github.com/BuilderIO/skills/commit/d5f5b84927772e670ec500ed0f3210c25b422243).
 Builder.io released the source under the MIT license. Every imported directory
 includes that license notice so direct and portable installs retain it.
 
@@ -643,15 +668,15 @@ Agent-Native sources before changing the expected set.
 
 ## Jstack provenance and hardening
 
-The collection imports 64 unique skills from
+The collection imports 65 unique skills from
 [`michael-denyer/pstack-claude`](https://github.com/michael-denyer/pstack-claude)
-v0.9.130 at commit
-[`d88063f3355a5ecff0e6dbb890a11bab4b08bc2e`](https://github.com/michael-denyer/pstack-claude/commit/d88063f3355a5ecff0e6dbb890a11bab4b08bc2e).
-Its duplicate `unslop` is excluded because this collection keeps the existing
-enhanced definition as the canonical skill.
+v0.9.177 at commit
+[`12c312016126ccb7243fb2e8103580ffbb1e0dde`](https://github.com/michael-denyer/pstack-claude/commit/12c312016126ccb7243fb2e8103580ffbb1e0dde).
+Its duplicate `unslop` is excluded because this collection maintains one
+canonical definition directly from the original Cursor source.
 
 [`vendor/jstack.json`](vendor/jstack.json) records the exact source, revision,
-64 imported names, and exclusions. [`scripts/vendor_jstack.py`](scripts/vendor_jstack.py)
+65 imported names, and exclusions. [`scripts/vendor_jstack.py`](scripts/vendor_jstack.py)
 rebuilds the import instead of relying on an undocumented manual copy.
 
 The integration preserves the upstream design-first, evidence-driven methods while
@@ -833,6 +858,13 @@ python3 skills/evidence-driven-testing/scripts/evidence.py doctor --json
 
 ## Validation
 
+The December 5 refresh passes all 274 Python tests, including the recorder
+tests. Source-group checks pass 331 PR watcher tests and 101 helper fixture
+tests. A fresh isolated install contains 152 shared skills, 152 Claude skills,
+and four companion agents; a second install skips current copies. The
+[source review](docs/UPSTREAM_REFRESH_2026-12-05.md#validation) records the
+evidence and limits. The historical results below describe earlier environments.
+
 The November 6 Matt integration passes all 229 portable Python tests, covering
 the complete 39-skill inventory,
 namespaced references, source and output hashes, invocation policies, shell
@@ -865,7 +897,7 @@ Install the single test dependency and run the portable suite:
 python3 -m pip install pytest
 python3 -m pytest tests -q --ignore=tests/test_evidence.py
 python3 -m compileall -q scripts skills
-python3 scripts/check_release.py v2.8.0
+python3 scripts/check_release.py v2.9.0
 git diff --check
 ```
 
@@ -881,7 +913,7 @@ For changes to the imported orchestration or PR tools, run their local suite
 with Bun:
 
 ```bash
-bun test skills/poteto-mode/scripts/check-plan.test.ts skills/poteto-mode/scripts/watch-pr
+bun test skills/poteto-mode/scripts/watch-pr
 ```
 
 Run the complete suite on a host with the native evidence dependencies:
@@ -892,7 +924,7 @@ python3 -m pytest tests -q
 
 The tests verify:
 
-- exactly 148 canonical skill directories
+- exactly 152 canonical skill directories
 - portable frontmatter and matching directory names
 - concise activation descriptions within the package-wide discovery budget
 - Codex metadata for every skill

@@ -1,8 +1,58 @@
 # Jstack integration review
 
-The initial integration below is historical. The current import is 0.9.130
-with 64 skills. See the [November 5 refresh](UPSTREAM_REFRESH_2026-11-05.md)
-for updated workflows, retained hardening, and validation.
+The current import is 0.9.177 at
+`12c312016126ccb7243fb2e8103580ffbb1e0dde`, reviewed on December 5, 2026.
+It contains 65 skills. The initial integration below is historical.
+
+## December 5 refresh
+
+The refresh adds `reframe`, which helps name a problem precisely, checks each
+example against its source, and rewrites the user's description using the
+verified terms. It also updates all 64 existing Jstack skills and their
+supporting files.
+
+The main changes are:
+
+- The PR watcher distinguishes approval-gated runs, queued first jobs, and
+  incomplete suites from a repository with no CI. It checks the expected head
+  and can use REST reads when a supported cloud session refuses GraphQL.
+- The watcher installs its pinned runtime dependency in a user cache, so it can
+  run from a read-only skill installation. Its fixture and transport tests cover
+  query failures, pagination, changing heads, and retry budgets.
+- Architecture, explanation, rationale, and reflection workflows load less
+  boilerplate. Removed source prompts and the obsolete orchestration playbook
+  are removed from this distribution too.
+- All 24 principle skills retain the upstream Codex explicit-invocation policy.
+  `poteto-mode` reads a relevant principle by path. The generator now rejects
+  unreviewed Codex metadata instead of silently discarding it.
+- Worktree checks account for hidden tracked edits and autostashes, as well as
+  work that is behind or diverged from the exact remote trunk reference.
+- Runtime guidance distinguishes an active wait from a scheduler that can wake
+  the agent after the turn ends. The portable mapping checks the exposed agent
+  schema, worker lifecycle, current transcript, and checkpoint write result.
+
+Local adaptations still preserve task authority, Mission Control precedence,
+separate writing worktrees, project-local verification, direct-install agent
+names, and existing approval decisions. The new worker instructions preserve
+those same boundaries. Multi-phase verification remains proportional to the
+change. Reflection follows an already authorized source-repository update.
+
+Native upstream hooks and extensions remain outside this distribution.
+Runtime references and `setup-jstack` make that distinction explicit. The
+optional `statechart` and `ketchup-video` skills remain deferred, and `unslop`
+keeps its separately maintained definition.
+
+The previous generator refused the new source inventory before writing files.
+A focused regression reproduced the loss of Codex invocation metadata; the
+updated generator preserves both boolean values, keeps normal discovery when
+no policy is supplied, and rejects unknown source metadata.
+
+Local validation passed 35 package, installer, and generator checks, plus 331
+Bun watcher tests and TypeScript checking. Another 101 upstream fixture tests
+ran against the imported transcript, resume, playbook, and worktree-audit
+helpers. Rebuilding from the same source reproduced all 253 Jstack package
+files byte for byte. These checks use fixtures and do not claim a live review,
+merge, or scheduled wake-up on any host.
 
 ## Decision
 
@@ -66,7 +116,7 @@ binds the Attempt to scope, authority, evidence, and handoff. Then use
 `poteto-mode` to select a workflow and load only the applicable public skills
 or principles.
 
-Do not preload all 85 skills. That wastes context and increases instruction
+Do not preload the full collection. That wastes context and increases instruction
 collisions. The descriptions are the routing layer; the selected `SKILL.md`
 files are the execution layer.
 

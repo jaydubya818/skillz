@@ -1,5 +1,8 @@
 # Lauren and Matt upstream review
 
+The initial review below is historical. The [December 5 refresh](BUILDER_MATT_REFRESH_2026-12-05.md)
+updates Matt's collection to 40 skills, including `mattpocock-perfect-docs`.
+
 Checked on November 6, 2026, after the merged 2.7.0 source refresh.
 The user requested Matt's complete collection with distinct names.
 

@@ -4,7 +4,7 @@ description: "Set up Claude Git command hooks."
 license: MIT
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: git-guardrails-claude-code
   upstream-status: published
   adaptation: namespaced-port

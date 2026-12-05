@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: jstack-maintainers
   source: michael-denyer/pstack-claude
-  source-version: "0.9.130"
-  source-commit: d88063f3355a5ecff0e6dbb890a11bab4b08bc2e
+  source-version: "0.9.177"
+  source-commit: 12c312016126ccb7243fb2e8103580ffbb1e0dde
   owner: software-factory
   risk: low
   capabilities: jstack,engineering-workflow
@@ -53,6 +53,8 @@ Write each entry the way you'd tell a teammate what you did. Plain words, concre
 
 Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, `@`, or `"` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
+Call the helper directly or through a shell function. A command string held in a variable, as in `L="bash <path>/log.sh"; $L ...`, fails in zsh, which does not word-split an unquoted variable.
+
 Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
 
 A run is one agent conversation, including its later turns and any summary of it. A pickup, a replacement agent, or a new chat starts a new run. When a run adds to a log that already has rows, its first row has phase `start`, and so does its first row after another run's `start` row. So a run that comes back to a log in a later turn first reads the log's last rows to see whether another run wrote since. A `start` row names the `ts` range of the rows before it that this run did not write, and its evidence names this run, such as its agent id. Use phase `start` for nothing else.
@@ -67,6 +69,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 - Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
 - Prefer evidence produced by committed scripts over hand-made one-offs (the **encode-lessons-in-structure** principle skill).
+- Keep anything a later step or a rerun needs, such as a guard, a wrapper, or a gate input, in a committed or out-of-session location, not session scratch. The second logged slip against a rule the run set itself makes the next row a built guard, not a promise.
 
 ## Audit the log against the transcript
 
@@ -80,7 +83,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+Before handing back, spawn a subagent on a model from another family than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
@@ -88,6 +91,8 @@ Before handing back, spawn a subagent on a different model family from the one t
 - Gaps the user would otherwise miss on a casual skim.
 
 Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+
+A run that goes on past a landing instead of handing back runs the audit above and this review at that landing. That audit covers the rows written since the last one. The `reviewed by` line names the model that read the trail, not a unit's code reviewer.
 
 ## Reviewing the trail
 

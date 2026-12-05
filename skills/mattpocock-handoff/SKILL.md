@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "What will the next session be used for?"
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: handoff
   upstream-status: published
   adaptation: namespaced-port
@@ -25,6 +25,8 @@ does not broaden the user's request. Preserve existing work and configuration.
 Verify provider examples against current primary documentation before use.
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 

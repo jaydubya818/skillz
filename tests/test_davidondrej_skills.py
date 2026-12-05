@@ -24,9 +24,11 @@ def test_review_partitions_the_complete_pinned_inventory():
     assert MANIFEST["integration_mode"] == "curated-rewrite"
     assert len(IMPORTED) == len(MANIFEST["imported"]) == 5
     excluded = MANIFEST["excluded"]
-    assert len(MANIFEST["source_paths"]) == 62
+    assert len(MANIFEST["source_paths"]) == 52
+    retained = MANIFEST["retained"]
+    assert set(retained) == {"create-readonly-db-role"}
     assert IMPORTED.isdisjoint(excluded)
-    assert IMPORTED | set(excluded) == set(MANIFEST["source_paths"])
+    assert (IMPORTED - set(retained)) | set(excluded) == set(MANIFEST["source_paths"])
     assert set(MANIFEST["source_sha256"]) == {
         *MANIFEST["source_paths"].values(), "LICENSE"
     }
@@ -40,6 +42,13 @@ def test_review_partitions_the_complete_pinned_inventory():
         assert entry["reason"]
         for alternative in entry["alternatives"]:
             assert (ROOT / "skills" / alternative / "SKILL.md").is_file()
+    for name, entry in retained.items():
+        assert entry["reason"]
+        assert entry["source_path"].endswith(f"/{name}/SKILL.md")
+        assert re.fullmatch(r"[0-9a-f]{40}", entry["commit"])
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"])
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["license_sha256"])
+        assert name not in MANIFEST["source_paths"]
 
 
 @pytest.mark.parametrize("name", sorted(IMPORTED))
@@ -53,6 +62,8 @@ def test_standalone_copy_retains_license_metadata_and_local_references(name, tmp
     installer.run(installer.parse_args(["--portable", str(destination)]))
     shutil.rmtree(source)
     installed = destination / name
+    retained = MANIFEST.get("retained", {}).get(name, {})
+    revision = retained.get("commit", MANIFEST["commit"])
 
     def files(path):
         return {p.relative_to(path): p.read_bytes() for p in path.rglob("*") if p.is_file()}
@@ -60,12 +71,12 @@ def test_standalone_copy_retains_license_metadata_and_local_references(name, tmp
     assert files(installed) == files(original)
     assert not any(p.is_symlink() for p in installed.rglob("*"))
     assert hashlib.sha256((installed / "LICENSE").read_bytes()).hexdigest() == (
-        MANIFEST["source_sha256"]["LICENSE"]
+        retained.get("license_sha256", MANIFEST["source_sha256"]["LICENSE"])
     )
     fields = frontmatter((installed / "SKILL.md").read_text())
     assert fields["license"] == "MIT"
     assert fields["metadata"]["source"] == "davidondrej/skills"
-    assert fields["metadata"]["source-commit"] == MANIFEST["commit"]
+    assert fields["metadata"]["source-commit"] == revision
     assert fields["metadata"]["adaptation"] == "curated-rewrite"
     for markdown in installed.rglob("*.md"):
         for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", markdown.read_text()):
@@ -79,6 +90,6 @@ def test_standalone_copy_retains_license_metadata_and_local_references(name, tmp
     item = next(m for m in catalog["skills"] if m["skill_id"] == name)
     assert item["provenance"]["kind"] == "adapted"
     assert item["provenance"]["reference"] == "vendor/davidondrej.json"
-    assert item["provenance"]["revision"] == MANIFEST["commit"]
+    assert item["provenance"]["revision"] == revision
     assert item["trust"] == "UNTRUSTED"
     assert item["qualification"]["status"] == "NOT_EVALUATED"

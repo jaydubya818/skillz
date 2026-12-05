@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Addy Osmani and Skillz contributors
   source: addyosmani/agent-skills
-  source-commit: 301b02b12bff98e4688e6984af6556802322bbde
+  source-commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
   adaptation: curated-rewrite
   owner: software-factory
   risk: high
@@ -24,6 +24,9 @@ not require redesigning the pipeline.
 1. Run the repository's actual commands locally where possible. Map each job
    to a failure it catches and a meaningful output. Do not add a Node toolchain,
    browser suite, or coverage target to a project that does not need it.
+   Check that action runtime requirements match the selected runner version.
+   Follow official upgrade guidance instead of assuming an old major remains
+   supported or a new major runs on every self-hosted runner.
 2. Put inexpensive checks early. Parallelize independent work when useful;
    preserve dependencies between build artifacts and their tests. Test the
    merge candidate or merge-queue revision used by the repository.
@@ -65,6 +68,11 @@ Define target environment, rollout health signals, observation window, and
 recovery steps before enabling delivery. Scope concurrency per environment;
 canceling an old validation job is different from interrupting a live deploy.
 A feature flag cannot reverse data mutations.
+
+Run recovery commands with the target environment's established authentication
+and exact artifact identity. An ephemeral CI runner does not inherit a person's
+local CLI login. Verify both the command and its authorized credentials in an
+isolated recovery exercise; keep secrets out of command output and reports.
 
 Preserve existing authorization and environment approval gates. A request to
 write CI configuration does not grant permission to publish, merge, deploy,

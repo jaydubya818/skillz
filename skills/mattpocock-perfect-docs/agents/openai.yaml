@@ -1,0 +1,4 @@
+interface:
+  display_name: "Matt Pocock: Perfect Docs"
+  short_description: "Audit and build docs against source code."
+  default_prompt: "Use $mattpocock-perfect-docs for this task."

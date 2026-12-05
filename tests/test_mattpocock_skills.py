@@ -21,14 +21,14 @@ IMPORTED = set(MANIFEST["imported"])
 def test_review_accounts_for_all_source_skills():
     assert MANIFEST["upstream"] == "https://github.com/mattpocock/skills"
     assert MANIFEST["integration_mode"] == "namespaced-port"
-    assert len(IMPORTED) == len(MANIFEST["imported"]) == 39
-    assert len(MANIFEST["source_paths"]) == 39
+    assert len(IMPORTED) == len(MANIFEST["imported"]) == 40
+    assert len(MANIFEST["source_paths"]) == 40
     assert MANIFEST["excluded"] == {}
     assert MANIFEST["name_map"] == {
         name: f"mattpocock-{name}" for name in MANIFEST["source_paths"]
     }
     assert IMPORTED == set(MANIFEST["name_map"].values())
-    assert len(MANIFEST["experimental"]) == 8
+    assert len(MANIFEST["experimental"]) == 9
     for name, path in MANIFEST["source_paths"].items():
         assert Path(path).parts[-2:] == (name, "SKILL.md")
         assert path in MANIFEST["source_sha256"]

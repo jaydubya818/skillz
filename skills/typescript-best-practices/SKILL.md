@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: jstack-maintainers
   source: michael-denyer/pstack-claude
-  source-version: "0.9.130"
-  source-commit: d88063f3355a5ecff0e6dbb890a11bab4b08bc2e
+  source-version: "0.9.177"
+  source-commit: 12c312016126ccb7243fb2e8103580ffbb1e0dde
   owner: software-factory
   risk: low
   capabilities: jstack,engineering-workflow
@@ -14,7 +14,13 @@ metadata:
 
 # TypeScript best practices
 
+On Codex, Cursor, or another non-Claude runtime, read the [runtime mapping](../poteto-mode/references/harness-tools.md), including its per-skill notes, before following this skill.
+
+On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.
+
 On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.
+
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
 
 Apply the **type-system-discipline** principle skill first.
 

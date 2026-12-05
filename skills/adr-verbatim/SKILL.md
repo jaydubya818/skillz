@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: David Ondrej and Skillz contributors
   source: davidondrej/skills
-  source-commit: 8aa01cf45110ae378bdf5c319cd41ac8fdbdf448
+  source-commit: b73cd99980e300e7070c00a7b32280189ffb40cb
   adaptation: curated-rewrite
   owner: software-factory
   risk: low
@@ -31,6 +31,8 @@ task.
    and exceptions. Include rationale or alternatives only when supported by
    the source. Do not invent consequences to fill a template.
 4. Record status, decision date, and an appropriate source reference when known.
+   Name the actual decision maker when supplied; do not turn a template's
+   generic "user" label into a claim of approval.
    If the original date is unknown, distinguish the recording date from the
    decision date. Use exact quotations only when requested or when exact scope
    depends on the wording.

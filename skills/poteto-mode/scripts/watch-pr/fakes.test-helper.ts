@@ -1,5 +1,6 @@
 import type {
   Check,
+  SuiteCheck,
   ChecksFastPath,
   CommitRollup,
   GitHubReader,
@@ -23,6 +24,9 @@ export interface FakeReaderOptions {
   readonly threads?: readonly ReviewThread[];
   readonly threadPages?: readonly ReviewThreadPage[];
   readonly commitRollups?: readonly CommitRollup[];
+  readonly unsettledSuites?: readonly SuiteCheck[];
+  /** The head's Actions workflow runs, as REST lists them on one page. */
+  readonly workflowRuns?: readonly unknown[];
   readonly openPullRequests?: readonly OpenPullRequest[];
   readonly defaultBranch?: string;
   readonly origin?: Repository | null;
@@ -152,6 +156,14 @@ export function fakeReader(
     async commitRollups() {
       calls.push("commitRollups");
       return options.commitRollups ?? [{ oid: "head", state: "SUCCESS" }];
+    },
+    async unsettledSuites(_requested, head, checksRead) {
+      calls.push(`unsettledSuites:${head}:${checksRead}`);
+      return { checks: options.unsettledSuites ?? [], queuedWithoutRuns: [] };
+    },
+    async workflowRunPages(_requested, head) {
+      calls.push(`workflowRunPages:${head}`);
+      return [{ workflow_runs: options.workflowRuns ?? [] }];
     },
   };
 }

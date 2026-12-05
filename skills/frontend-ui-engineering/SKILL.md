@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Addy Osmani and Skillz contributors
   source: addyosmani/agent-skills
-  source-commit: 301b02b12bff98e4688e6984af6556802322bbde
+  source-commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
   adaptation: curated-rewrite
   owner: software-factory
   risk: medium
@@ -51,6 +51,10 @@ access and visible focus. For modal dialogs, verify focus entry, containment,
 escape/close behavior, background interaction, and focus return. Setting the
 `open` attribute alone is not a complete modal implementation.
 
+For tabs, menus, listboxes, comboboxes, and dialogs, follow the matching
+[WAI-ARIA authoring pattern](https://www.w3.org/WAI/ARIA/apg/patterns/).
+Match its keyboard and focus behavior as well as its roles and attributes.
+
 Follow the project's agreed accessibility target. For new web work without a
 target, propose WCAG 2.2 AA as the baseline; do not claim compliance from an
 automated scan. Check zoom/reflow, contrast, reduced motion, touch targets,
@@ -65,6 +69,10 @@ Keep spacing, typography, hierarchy, and feedback consistent with the product.
 Aesthetic preferences do not override an approved design.
 
 ## Verify in the browser
+
+Run the project's existing test, type-check, and lint commands where relevant.
+Use its installed tooling; do not add a framework or test runner solely to
+verify a small edit. Report checks that the project cannot run.
 
 Exercise the primary journey, failure recovery, keyboard path, and relevant
 responsive widths in the actual rendered application. Use available browser

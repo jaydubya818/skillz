@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "What will the next session be used for?"
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: claude-handoff
   upstream-status: in-progress
   adaptation: namespaced-port

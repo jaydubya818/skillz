@@ -63,9 +63,20 @@ def provenance(root, skill_id, fields):
     for path in sorted((root / 'vendor').glob('*.json')):
         vendor = json.loads(path.read_text())
         if skill_id in vendor.get('imported', []):
+            revision = vendor['commit']
+            retained = vendor.get('retained', {})
+            if not isinstance(retained, dict):
+                raise ValidationError('invalid retained source records')
+            if skill_id in retained:
+                record = retained[skill_id]
+                if not isinstance(record, dict) or not isinstance(record.get('commit'), str) or not re.fullmatch(r'[0-9a-f]{40}', record['commit']):
+                    raise ValidationError('invalid retained source revision')
+                revision = record['commit']
+            if fields.get('metadata', {}).get('source-commit') != revision:
+                raise ValidationError('skill source revision disagrees with vendor manifest')
             license_refs = [f'skills/{skill_id}/LICENSE'] if (root / 'skills' / skill_id / 'LICENSE').is_file() else ['LICENSES.md']
             return {'kind': 'adapted' if vendor.get('integration_mode') == 'curated-rewrite' else 'vendored',
-                    'source': vendor['upstream'], 'revision': vendor['commit'], 'reference': path.relative_to(root).as_posix(),
+                    'source': vendor['upstream'], 'revision': revision, 'reference': path.relative_to(root).as_posix(),
                     'license': vendor.get('license', fields.get('license', 'UNSPECIFIED')), 'license_references': license_refs}
     metadata = fields.get('metadata', {})
     sources = {

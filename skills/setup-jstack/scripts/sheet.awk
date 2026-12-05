@@ -1,7 +1,7 @@
 # Reads and checks a pstack model sheet. Shared by check-sheet.sh, which
 # setup-jstack runs after it writes a GitHub Copilot sheet, by the Copilot
 # plugin hooks, which check the sheet again each time they read it, and by the
-# Muse SessionStart hook. POSIX awk, run under LC_ALL=C.
+# Muse and Antigravity SessionStart hooks. POSIX awk, run under LC_ALL=C.
 
 # Fills roles[1..n] with the roles every sheet names, in sheet order, and
 # panel[role] for the panel lists, and SHEET_EFFORT[level] for the reasoning
@@ -17,22 +17,14 @@ function sheet_roles(roles, panel,    n) {
   roles[++n] = "hillclimb"
   roles[++n] = "judgment and prose"
   roles[++n] = "strongest judgment"
-  roles[++n] = "how explorer"
-  roles[++n] = "how explainer"
-  roles[++n] = "why investigators"
-  roles[++n] = "why synthesizer"
-  roles[++n] = "reflect tooling"
-  roles[++n] = "reflect judgment, divergent, synthesizer"
   roles[++n] = "arena runners"
   roles[++n] = "arena cross-judge pool"
   roles[++n] = "swarm workers"
-  roles[++n] = "architect runners"
   roles[++n] = "interrogate reviewers"
   roles[++n] = "thermos reviewers"
   roles[++n] = "no-comments reviewer"
   panel["arena runners"] = 1
   panel["arena cross-judge pool"] = 1
-  panel["architect runners"] = 1
   panel["interrogate reviewers"] = 1
   SHEET_EFFORT["low"] = 1
   SHEET_EFFORT["medium"] = 1
