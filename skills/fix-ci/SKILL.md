@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: jstack-maintainers
   source: michael-denyer/pstack-claude
-  source-version: "0.9.130"
-  source-commit: d88063f3355a5ecff0e6dbb890a11bab4b08bc2e
+  source-version: "0.9.177"
+  source-commit: 12c312016126ccb7243fb2e8103580ffbb1e0dde
   owner: software-factory
   risk: medium
   capabilities: jstack,pull-request-workflow
@@ -30,6 +30,7 @@ Branch or PR CI is failing and needs a fast, iterative path to green checks.
 - Fix one actionable failure at a time.
 - Prefer minimal, low-risk changes before broader refactors.
 - Keep `gh pr checks` as the source of truth for overall PR CI state.
+- When `gh pr checks` fails with a GraphQL refusal, as in a Claude Code cloud session, read the check runs and commit statuses on the PR's head with the REST commands in [Reading a PR from a Claude Code cloud session](../poteto-mode/references/cloud-session-pr-reads.md), and treat the two together as the source of truth there.
 
 ## Output
 

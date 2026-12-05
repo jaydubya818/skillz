@@ -1,5 +1,85 @@
 # David Ondrej skills integration review
 
+## December 5 refresh
+
+Reviewed the 52 active source skills at
+[`b73cd99980e3`](https://github.com/davidondrej/skills/commit/b73cd99980e300e7070c00a7b32280189ffb40cb).
+Upstream flattened its directories, added three workflows, and removed or
+archived thirteen. The table below accounts for the current active inventory.
+Archived computer-use integrations remain outside this distribution.
+
+Four selected skills remain upstream. `handoff`, `prompt-for-others`, and
+`risky-changes` have unchanged bodies. `adr-verbatim` clarifies its decision-maker
+placeholder; the adaptation now records the actual approver when known.
+The new `gemini-review`, `occams-razor`, and `state` entrypoints add no missing
+capability beyond existing review, decision, and status workflows.
+
+`create-readonly-db-role` was removed upstream. Its locally adapted PostgreSQL
+workflow remains available, with its original source revision
+`8aa01cf45110ae378bdf5c319cd41ac8fdbdf448`, source hash, and license receipt in
+`retained` inside the vendor manifest. The catalog uses that skill's retained
+revision instead of incorrectly assigning the latest repository revision.
+The manifest also preserves the previous paths and hashes of removed entries.
+
+| Active upstream skill | Current decision |
+| --- | --- |
+| `4x4` | Rigid sixteen-question interview overlaps existing scoped planning. |
+| `adr-verbatim` | Retain the reviewed adaptation; update flattened source-path receipts. |
+| `anti-sleep` | Already available in the user's installed skills; macOS utility outside this repo's delivery gaps. |
+| `ask-then-build` | Existing investigation and planning already produce implementation briefs. |
+| `bb-cli` | Platform-specific BB runtime management; use the host's supported app tools. |
+| `bb-plugins` | BB plugin authoring is outside the current Jstack and SellerFi delivery needs. |
+| `before-building` | Gut-only advice that forbids reading context conflicts with evidence-based planning. |
+| `better-prompt` | Existing prompt refinement covers this capability. |
+| `boat` | Separate paid sandbox platform; no established Boat requirement. |
+| `cmux` | Optional terminal product integration; no current cmux requirement. |
+| `codex-subagent` | Existing orchestration covers delegation; avoid another fixed-model launcher. |
+| `decisions` | Existing assumption review covers unresolved choices. |
+| `deep-research` | Requires DeepAPI and a sibling research prompt skill; existing research tools are available. |
+| `deep-scrape` | Paid dossier service and external data handling need a dedicated requirement. |
+| `deepapi` | Forces all research through another paid service and adds unrelated write capabilities. |
+| `designs` | A fixed image count is a prompt preference; existing visual design workflows cover the task. |
+| `domain-checker` | Useful standalone utility, but domain naming is not a current SellerFi/Jstack gap. |
+| `effective-agent-skills` | The installed skill-creator already covers authoring and validation. |
+| `fable-review` | Existing reviews cover this task without a fixed Cloudroom model route. |
+| `fable-safe-prompt` | Refusal-oriented prompt rewriting is outside the delivery collection's needs. |
+| `file-tree` | A simple formatting request does not need another discoverable skill. |
+| `fireflies-transcript` | Needs a Fireflies account and meeting access; no current integration requirement. |
+| `gemini-review` | Provider-specific review requires Cloudroom tooling and hardcoded model routing; existing review workflows cover the task. |
+| `git-worktree` | Duplicate task isolation with Cloudroom-specific routing. |
+| `github-outside-sandbox` | Sandbox escalation belongs to the host's permission workflow. |
+| `global-agent-guardrails` | Machine-wide agent hook configuration requires a separate installation task. |
+| `goal-loop` | Existing factory and scoped automation workflows cover ongoing work. |
+| `gpt-review` | Duplicate review workflow with mandatory provider, model, and effort. |
+| `handoff` | Retain the reviewed adaptation; update flattened source-path receipts. |
+| `herdr` | Optional terminal orchestrator; no established Herdr dependency. |
+| `image-prompt` | Image prompt generation is already available in the host's image tools; fixed format is unnecessary. |
+| `keep-track` | Existing task plans and status summaries track remaining decisions. |
+| `kimi-review` | Duplicate review with multiple paid routing fallbacks and a fixed model. |
+| `larp-detector` | Contributor-motive speculation is not a reliable review criterion; check evidence and impact. |
+| `muse-review` | Duplicate review tied to a specific provider and model. |
+| `nagent` | BB thread creation and model defaults are host-specific. |
+| `occams-razor` | Conciseness and evidence guidance overlaps existing principles; do not require uncalibrated confidence percentages. |
+| `openrouter` | Provider integration should be added when a project actually uses OpenRouter. |
+| `persistent-localhost` | Persistent macOS service and port-management changes need a specific operational requirement. |
+| `prompt-for-others` | Retain the reviewed adaptation; update flattened source-path receipts. |
+| `read-all-adrs` | Unconditional full-corpus loading conflicts with selective context use. |
+| `remind` | Existing concise status and recap workflows cover this. |
+| `rename` | Cloudroom-specific thread naming; use the current host's rename tool. |
+| `rename-process` | Cross-machine repository and service moves are outside this import's needs. |
+| `repo-sync` | Background automatic commits and pushes conflict with task-owned review branches. |
+| `risky-changes` | Retain the reviewed adaptation; update flattened source-path receipts. |
+| `self-archive` | Cloudroom-specific lifecycle action; use the current host's archive tool. |
+| `setup-help` | Conversational formatting preference; not a missing engineering workflow. |
+| `state` | A short progress recap is already covered by existing status and handoff workflows. |
+| `stop-overthinking` | A communication preference overlaps existing practical decision principles. |
+| `total-review` | Five mandatory reviewers in full-permission mode add cost and weaken isolation. |
+| `varied-search` | Fixed quotas of DeepAPI searches add cost without a task-specific evidence need. |
+
+## Original October integration review
+
+The following review is historical.
+
 The initial review below is historical. On November 5, all 62 skill entrypoints
 were unchanged at `8aa01cf45110ae378bdf5c319cd41ac8fdbdf448`.
 The [refresh review](UPSTREAM_REFRESH_2026-11-05.md) records the receipt update.

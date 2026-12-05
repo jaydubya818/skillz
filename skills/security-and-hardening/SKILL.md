@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Addy Osmani and Skillz contributors
   source: addyosmani/agent-skills
-  source-commit: 301b02b12bff98e4688e6984af6556802322bbde
+  source-commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
   adaptation: curated-rewrite
   owner: software-factory
   risk: high
@@ -36,6 +36,8 @@ Write concrete abuse cases for the relevant boundary before choosing controls.
 - Follow the framework's current session, password-storage, and CSRF guidance.
   Cookie flags, CORS, and SameSite settings are separate controls, not proof
   that all cross-site requests are safe. Preserve legitimate auth redirects.
+  Validate required session secrets before serving requests; a missing value
+  must not silently select a default, empty, or shared signing key.
 - Keep secrets out of source, public errors, telemetry, and model context.
   For staged-diff triage, report matching filenames rather than raw lines that
   could expose secret values. A keyword scan is a review aid, not proof that
@@ -50,6 +52,9 @@ Write concrete abuse cases for the relevant boundary before choosing controls.
   response size, and time. Block internal and metadata targets, including IPv6
   and DNS-rebinding paths. Prefer the platform's tested egress controls over
   a homegrown URL regex.
+  A DNS precheck is incomplete if the connection resolves the host again.
+  Enforce the destination policy at connection time, including retries and
+  redirects, while preserving hostname and TLS certificate verification.
 - For derived filesystem targets, verify allowed scope and ownership with
   operations that address symlink races. Resolving a path and checking it once
   is insufficient when an attacker can replace it before the write or delete.

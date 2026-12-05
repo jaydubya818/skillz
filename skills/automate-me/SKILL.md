@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: jstack-maintainers
   source: michael-denyer/pstack-claude
-  source-version: "0.9.130"
-  source-commit: d88063f3355a5ecff0e6dbb890a11bab4b08bc2e
+  source-version: "0.9.177"
+  source-commit: 12c312016126ccb7243fb2e8103580ffbb1e0dde
   owner: software-factory
   risk: medium
   capabilities: jstack,engineering-workflow

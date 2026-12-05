@@ -1,12 +1,12 @@
 ---
 name: quick-recap
-description: "Use a red, yellow, or green status line for compact agent completion reports."
+description: "Write compact agent completion reports with a status color."
 license: MIT
 compatibility: "Works in Claude Code, Codex, Cursor, and Agent Skills-compatible harnesses when the required host tools are available."
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: medium
   capabilities: builderio,status-reporting

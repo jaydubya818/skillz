@@ -15,6 +15,7 @@ from test_skill_package import description_value, frontmatter, scalar_field
 ROOT = Path(__file__).parents[1]
 MANIFEST = json.loads((ROOT / "vendor" / "addyosmani.json").read_text())
 ADAPTED = {
+    "accessibility-engineering",
     "api-and-interface-design",
     "ci-cd-and-automation",
     "deprecation-and-migration",
@@ -34,7 +35,7 @@ def load_script(name):
 
 def test_review_accounts_for_the_pinned_source_inventory():
     assert MANIFEST["upstream"] == "https://github.com/addyosmani/agent-skills"
-    assert MANIFEST["commit"] == "301b02b12bff98e4688e6984af6556802322bbde"
+    assert MANIFEST["commit"] == "57d90c8b288b6d87787e6451f24af6e095ef4488"
     assert MANIFEST["integration_mode"] == "curated-rewrite"
     assert set(MANIFEST["imported"]) == ADAPTED
     excluded = MANIFEST["excluded"]

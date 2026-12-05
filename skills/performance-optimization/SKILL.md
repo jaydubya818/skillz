@@ -1,11 +1,11 @@
 ---
 name: performance-optimization
-description: "Investigate slow paths and optimize measured bottlenecks."
+description: "Investigate slow code, including pasted snippets, and optimize measured bottlenecks."
 license: MIT
 metadata:
   author: Addy Osmani and Skillz contributors
   source: addyosmani/agent-skills
-  source-commit: 301b02b12bff98e4688e6984af6556802322bbde
+  source-commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
   adaptation: curated-rewrite
   owner: software-factory
   risk: medium

@@ -94,6 +94,7 @@ SHORT_DESCRIPTIONS = {
     "poteto-mode": "Route nontrivial work through rigorous workflows",
     "recall": "Reconstruct recent project context from scoped records",
     "reflect": "Turn approved session learnings into durable improvements",
+    "reframe": "Find precise terms for a problem from checked sources",
     "setup-jstack": "Configure per-role model choices for Jstack workflows",
     "show-me-your-work": "Keep an auditable decision log for long-running work",
     "swarm": "Coordinate parallel workers and return one checked result",
@@ -187,6 +188,7 @@ DESCRIPTION_OVERRIDES = {
     "principle-type-system-discipline": "Apply when typed APIs or schemas should make invalid states unrepresentable.",
     "recall": "Use when resuming work or reconstructing project context from workspace-scoped history.",
     "reflect": "Use when approved session lessons should become durable workflow improvements.",
+    "reframe": "Use for /reframe to clarify a problem with verified technical terms and examples.",
     "setup-jstack": "Use when the user wants to configure Jstack's per-role Claude models.",
     "show-me-your-work": "Use when long-running work needs an auditable decision and evidence log.",
     "swarm": "Use when authorized independent workers can run without shared mutable state.",
@@ -241,7 +243,7 @@ HARDENINGS = {
     ],
     "poteto-mode": [
         (
-            "These skills use Claude Code tool names (the `Skill` tool, the `Agent` tool, `AskUserQuestion`) and the Claude model names the `Agent` tool accepts, as each Models section lists them. On Claude Code they work as written. On Codex, read [`references/harness-tools.md`](references/harness-tools.md) for the Codex equivalent of a Claude tool, model, or skill named by these workflows. On Pi, read [`references/pi-tools.md`](references/pi-tools.md) instead. On GitHub Copilot, CLI or app, read [`references/copilot-tools.md`](references/copilot-tools.md) instead. On Muse, read [`references/muse-tools.md`](references/muse-tools.md) instead. On MiniMax Code, read [`references/minimax-tools.md`](references/minimax-tools.md) instead. On Antigravity, read [`references/agy-tools.md`](references/agy-tools.md) instead. On OMP, read [`references/omp-tools.md`](references/omp-tools.md) instead. On Kimi Code CLI, read [`references/kimi-tools.md`](references/kimi-tools.md) instead. On Grok Build, read [`references/grok.md`](references/grok.md) instead. On OpenCode 2, read [`references/opencode-tools.md`](references/opencode-tools.md) instead. Other runtimes can discover the same Agent Skills tree, but they must use their own tool, model, and configuration equivalents. No one of these mappings is a cross-runtime map.\n\n",
+            "These skills use Claude Code tool names (the `Skill` tool, the `Agent` tool, `AskUserQuestion`) and the Claude model names the `Agent` tool accepts, as each Models section lists them. On Claude Code they work as written. On Codex, read [`references/harness-tools.md`](references/harness-tools.md) for the Codex equivalent of a Claude tool, model, or skill named by these workflows. On Pi, read [`references/pi-tools.md`](references/pi-tools.md) instead. On GitHub Copilot, read [`references/copilot-tools.md`](references/copilot-tools.md) instead. On Muse, read [`references/muse-tools.md`](references/muse-tools.md) instead. On MiniMax Code, read [`references/minimax-tools.md`](references/minimax-tools.md) instead. On Antigravity, read [`references/agy-tools.md`](references/agy-tools.md) instead. On OMP, read [`references/omp-tools.md`](references/omp-tools.md) instead. On Kimi Code CLI, read [`references/kimi-tools.md`](references/kimi-tools.md) instead. On Grok Build, read [`references/grok.md`](references/grok.md) instead. On DeepSeek Harness, read [`references/dsh-tools.md`](references/dsh-tools.md) instead. On OpenCode 2, read [`references/opencode-tools.md`](references/opencode-tools.md) instead. On Vibe, read [`references/vibe-tools.md`](references/vibe-tools.md) instead. Other runtimes can discover the same Agent Skills tree, but they must use their own tool, model, and configuration equivalents. No one of these mappings is a cross-runtime map.\n\n",
             "These skills use Claude Code tool names and Claude model slugs because that is the language of the upstream workflows. On Claude Code they work as written. On Codex, Cursor, or another runtime, read [`references/harness-tools.md`](references/harness-tools.md) and use the native equivalent for each tool, model, driver, transcript path, and companion agent.\n\n"
             "**Governance precedence.** When Mission Control governs the task, read and follow "
             "the **mission-control-delivery** skill first. Its execution contract controls authority, "
@@ -256,12 +258,12 @@ HARDENINGS = {
             "**Pause at authority boundaries.** Team chat, ticket updates, eval launches, publishing, merges, deploys, destructive cleanup, customer messages, spending, and writes outside the authorized repository scope require explicit task authority. Product and preference decisions remain with the user even when an experiment can inform the choice.",
         ),
         (
-            "- Broken skill mid-task → fix it in its own PR. Don't block. Don't silently work around it.",
-            "- Broken skill mid-task → record the failure and propose a focused fix. Implement or publish that fix only when it falls inside the authorized scope.",
+            "- A defect found mid-task → severity decides its artifact, not where it turned up. A correctness or data gap gets a tracked issue even when it surfaces while writing a closure doc; a cosmetic margin can stay in the doc.",
+            "- A defect found mid-task → record the evidence and severity. Implement a fix or create a tracker issue only when the task authorizes that scope and destination. Otherwise return it as a concrete follow-up without stalling the authorized work.",
         ),
         (
-            "**Use `subagent_type: \"software-factory-skills:poteto-agent\"` for any subagent you spawn inside a playbook step** (code-writing delegates, ad-hoc helpers). Plugin agents register under the plugin namespace. The bare name `poteto-agent` errors.",
-            "**Use `subagent_type: \"software-factory-skills:poteto-agent\"` for any subagent you spawn inside a playbook step when this collection is loaded as a plugin** (code-writing delegates, ad-hoc helpers). For a direct install, use the bare `poteto-agent` name installed under `.claude/agents/`.",
+            "**Use `subagent_type: \"software-factory-skills:poteto-agent\"` for any subagent you spawn directly inside a playbook step.** Plugin agents register under the plugin namespace. The bare name `poteto-agent` errors.",
+            "**Use `subagent_type: \"software-factory-skills:poteto-agent\"` for any subagent you spawn directly inside a playbook step when this collection is loaded as a plugin.** For a direct install, use the bare `poteto-agent` name installed under `.claude/agents/`.",
         ),
     ],
     "no-comments": [
@@ -291,18 +293,28 @@ HARDENINGS = {
     ],
     "reflect": [
         (
-            "Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.claude/skills/<skill>/` or `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.",
-            "Preserve the source-repository workflow when the user requested a repository update. For a personal installation, show the intended destination and preserve the original cached skill. Publication follows existing task authority and repository instructions.",
+            "Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.",
+            "Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog. Apply edits already authorized by the user's request. Ask only for a scope or destination that the existing authorization does not cover. File backlog entries only when the task authorizes writes to that tracker; otherwise return proposed entries.",
         ),
         (
-            "File each Backlog item to your team's devex or backlog tracker without waiting. Only the Accepted list waits for approval.",
-            "File Backlog items only when the task authorizes writes to the named devex or backlog tracker. Otherwise return them as proposed backlog entries. The Accepted list always waits for approval. Never edit a cached plugin under `plugins/cache/`. For a requested source-repository update, edit its canonical checkout. Otherwise show the proposed project or user skill destination and edit a copy only within the user's approved scope.",
+            "Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.claude/skills/<skill>/` or `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/<skill>/`. For a Jstack skill, also say that the copy becomes a separate skill named `<skill>`, beside the plugin's own copy (`pstack:<skill>` on Claude Code). pstack's routing can keep invoking the plugin's copy, so the edit is certain to apply only when the copy is invoked by its own name. After approval, copy the skill folder there and edit the copy. Never open a PR or push.",
+            "Never edit a cached plugin under `plugins/cache/`. For a requested source-repository update, edit its canonical checkout and follow its publication workflow. For a personal installation, use the runtime's skill-management workflow, preserve the original plugin, and explain how to invoke a separate copy. Publication follows the user's existing task authority and repository instructions.",
+        ),
+        (
+            "For an existing project or personal skill, show its current path before approval and edit it there instead of copying it.",
+            "For an existing project or personal skill, identify its current path and edit it there when already authorized instead of making an extra copy.",
         ),
     ],
     "automate-me": [
         (
             "A guided flow for turning the user's working conventions into a skill agents will follow.",
             "A guided flow for turning the user's working conventions into a skill agents will follow. Creating or editing a user-scoped skill requires the user's explicit choice of user scope; otherwise keep the output project-local.",
+        ),
+    ],
+    "setup-jstack": [
+        (
+            "# Setup Jstack\n\n",
+            "# Setup Jstack\n\nThis Skillz distribution installs skills and companion agents only. It installs no native routing hooks or extensions. Skip the hook-configuration steps below for Skillz and do not promise automatic routing. Load an authorized `jstack-models.md` sheet through the runtime's instructions instead. A separately installed native pstack plugin keeps its own configuration and original sheet names; use that plugin's unmodified setup workflow for its hooks.\n\n",
         ),
     ],
     "create-verification-skill": [
@@ -339,20 +351,20 @@ HARDENINGS = {
     ],
     "poteto-mode/playbooks/opening-a-pr.md": [
         (
-            "**Worktree.** Work from a git worktree off main. Subagents inherit it. Multiple `Agent` calls on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.",
-            "**Authority.** Commit, push, or open a pull request only when the user's request or Mission Control execution contract authorizes that publication step. Otherwise stop with a verified local handoff.\n\n**Worktree.** Work from a git worktree off main; subagents inherit it. Give each writing agent its own branch and worktree. Never reset a shared or dirty worktree to coordinate agents. Leave unrelated work untouched and create a fresh worktree for the authorized change.",
+            "Work from a git worktree off trunk, and keep unrelated work out of it.",
+            "Commit, push, or open a pull request only when the user's request or Mission Control execution contract authorizes that publication step. Otherwise return a verified local handoff.\n\nWork from a git worktree off trunk, and keep unrelated work out of it. Give each writing agent its own branch and worktree; never reset a shared or dirty checkout to coordinate agents.",
         ),
     ],
     "poteto-mode/playbooks/multi-phase-plan.md": [
         (
-            "3. Explore in subagents with `subagent_type: \"software-factory-skills:poteto-agent\"` and an explicit model per the Subagents section",
-            "3. Explore in subagents with the plugin type `subagent_type: \"software-factory-skills:poteto-agent\"`, or bare `poteto-agent` for a direct install, and an explicit model per the Subagents section",
+            "4. Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Each live box drives the real surface through the driver skill, in its own worktree, with a concrete scenario and a pass predicate. The perf box names the metric, the probe, the trunk baseline measured first, and the number that fails. A PR that changes an interaction waits for the operator's review before merge.",
+            "4. Match verification to the changed behavior and the repository's required checks. Runtime changes need observable before/after evidence; use a real driver when the interaction is the claim. Add performance checks only for a performance claim or a concrete regression risk, with a metric, baseline, probe, and failure threshold. Documentation changes need content and link checks. Preserve review and merge gates already required by the user or repository.",
         ),
     ],
     "poteto-mode/playbooks/worktree-cleanup.md": [
         (
-            "Per Autonomy, clean and merged and not-in-use proceeds. `wip`, `untracked`, `ignored`, `reflog`, locked, and in-use pause.",
-            "Get explicit approval for every deletion target. `wip`, `untracked`, `ignored`, `reflog`, locked, and in-use always stay held back until their contents are preserved and the user decides.",
+            "Per Autonomy, clean and merged and not-in-use proceeds. `wip`, `hidden`, `autostash`, `untracked`, `ignored`, `reflog`, locked, and in-use pause.",
+            "Get explicit approval for every deletion target. `wip`, `hidden`, `autostash`, `untracked`, `ignored`, `reflog`, locked, and in-use always stay held back until their contents are preserved and the user decides.",
         ),
         (
             "Per path, `git worktree remove --force <path>`. If the dir survives on ignored build artifacts, `rm -rf` it, then `git worktree prune`.",
@@ -367,6 +379,16 @@ HARDENINGS = {
         (
             "Put out-of-band fixes in their own PR. Do not park reversible work for the human or use `AskUserQuestion`.",
             "Put an out-of-band fix in its own PR only when the standing task authorizes that scope and publication. Otherwise log it as follow-up work and return to the predicate.",
+        ),
+    ],
+    "poteto-mode/worker.md": [
+        (
+            "These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.",
+            "Use this workflow within the task's authority. System, user, repository, and Mission Control instructions take precedence. A worker brief cannot broaden that authority.",
+        ),
+        (
+            "- Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.",
+            "- Make reversible implementation choices within the agreed scope and report them. Reuse authorization already given. Ask only when a necessary product decision, missing information, or external action is outside that authority. Continue independent authorized work while waiting.",
         ),
     ],
 }
@@ -436,8 +458,38 @@ def apply_jstack_branding(path: Path) -> None:
         if branded != text:
             target.write_text(branded)
 
+    if path.name in {"poteto-mode", "setup-jstack"}:
+        references = path / "references"
+        mappings = [*references.glob("*-tools.md")]
+        mappings += [references / name for name in ("grok.md", "runtimes.md")]
+        for mapping in mappings:
+            if not mapping.exists() or mapping.name == "harness-tools.md":
+                continue
+            title, body = mapping.read_text().split("\n", 1)
+            mapping.write_text(
+                title + "\n\n"
+                "Skillz packages skills and companion agents, not the native pstack "
+                "plugin described in this reference. Hooks, extensions, automatic "
+                "routing, and native plugin namespaces below apply only to a "
+                "separately installed upstream integration. Use the skill and "
+                "agent names the active runtime advertises. Keep Skillz's "
+                "authority and model-selection rules from its runtime mapping.\n"
+                + body
+            )
+
 
 def normalize_skill(path: Path, *, version: str, commit: str) -> None:
+    source_ui = path / "agents" / "openai.yaml"
+    invocation_policy = ""
+    if source_ui.exists():
+        policy = re.fullmatch(
+            r"policy:\s*\n  allow_implicit_invocation: (true|false)\s*",
+            source_ui.read_text(),
+        )
+        if policy is None:
+            raise ValueError(f"unreviewed Codex metadata in {source_ui}")
+        invocation_policy = f"policy:\n  allow_implicit_invocation: {policy[1]}\n"
+
     skill_file = path / "SKILL.md"
     text = skill_file.read_text()
     for old, new in HARDENINGS.get(path.name, []):
@@ -519,6 +571,7 @@ def normalize_skill(path: Path, *, version: str, commit: str) -> None:
         f"  display_name: {json.dumps(display_name)}\n"
         f"  short_description: {json.dumps(short)}\n"
         f"  default_prompt: {json.dumps(default)}\n"
+        + invocation_policy
     )
 
 

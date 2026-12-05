@@ -4,7 +4,7 @@ description: "Resolve domain terms and record ADRs."
 license: MIT
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: domain-modeling
   upstream-status: published
   adaptation: namespaced-port
@@ -30,7 +30,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /

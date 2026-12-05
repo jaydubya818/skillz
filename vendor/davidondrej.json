@@ -1,8 +1,8 @@
 {
   "schema": "vendored-agent-skills/v1",
   "upstream": "https://github.com/davidondrej/skills",
-  "commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
-  "reviewed_on": "2026-11-05",
+  "commit": "b73cd99980e300e7070c00a7b32280189ffb40cb",
+  "reviewed_on": "2026-12-05",
   "license": "MIT",
   "copyright": "Copyright (c) 2026 David Ondrej",
   "integration_mode": "curated-rewrite",
@@ -14,68 +14,58 @@
     "risky-changes"
   ],
   "source_paths": {
-    "bb-cli": "skills/agent-orchestration/bb-cli/SKILL.md",
-    "bb-plugins": "skills/agent-orchestration/bb-plugins/SKILL.md",
-    "cmux": "skills/agent-orchestration/cmux/SKILL.md",
-    "codex-subagent": "skills/agent-orchestration/codex-subagent/SKILL.md",
-    "fable-review": "skills/agent-orchestration/fable-review/SKILL.md",
-    "fable-safe-prompt": "skills/agent-orchestration/fable-safe-prompt/SKILL.md",
-    "git-worktree": "skills/agent-orchestration/git-worktree/SKILL.md",
-    "goal-loop": "skills/agent-orchestration/goal-loop/SKILL.md",
-    "gpt-review": "skills/agent-orchestration/gpt-review/SKILL.md",
-    "handoff": "skills/agent-orchestration/handoff/SKILL.md",
-    "herdr": "skills/agent-orchestration/herdr/SKILL.md",
-    "kimi-review": "skills/agent-orchestration/kimi-review/SKILL.md",
-    "larp-detector": "skills/agent-orchestration/larp-detector/SKILL.md",
-    "muse-review": "skills/agent-orchestration/muse-review/SKILL.md",
-    "nagent": "skills/agent-orchestration/nagent/SKILL.md",
-    "new-grok-bot": "skills/agent-orchestration/new-grok-bot/SKILL.md",
-    "reset-cursor-acp": "skills/agent-orchestration/reset-cursor-acp/SKILL.md",
-    "self-archive": "skills/agent-orchestration/self-archive/SKILL.md",
-    "total-review": "skills/agent-orchestration/total-review/SKILL.md",
-    "anti-sleep": "skills/ops-and-setup/anti-sleep/SKILL.md",
-    "boat": "skills/ops-and-setup/boat/SKILL.md",
-    "create-readonly-db-role": "skills/ops-and-setup/create-readonly-db-role/SKILL.md",
-    "cua-driver": "skills/ops-and-setup/cua-driver/SKILL.md",
-    "github-outside-sandbox": "skills/ops-and-setup/github-outside-sandbox/SKILL.md",
-    "global-agent-guardrails": "skills/ops-and-setup/global-agent-guardrails/SKILL.md",
-    "openrouter": "skills/ops-and-setup/openrouter/SKILL.md",
-    "persistent-localhost": "skills/ops-and-setup/persistent-localhost/SKILL.md",
-    "prompt-for-others": "skills/ops-and-setup/prompt-for-others/SKILL.md",
-    "rename-process": "skills/ops-and-setup/rename-process/SKILL.md",
-    "repo-sync": "skills/ops-and-setup/repo-sync/SKILL.md",
-    "risky-changes": "skills/ops-and-setup/risky-changes/SKILL.md",
-    "setup-help": "skills/ops-and-setup/setup-help/SKILL.md",
-    "browser-harness": "skills/research-and-web/browser-harness/SKILL.md",
-    "browser-use": "skills/research-and-web/browser-use/SKILL.md",
-    "deep-research": "skills/research-and-web/deep-research/SKILL.md",
-    "deep-scrape": "skills/research-and-web/deep-scrape/SKILL.md",
-    "deepapi": "skills/research-and-web/deepapi/SKILL.md",
-    "domain-checker": "skills/research-and-web/domain-checker/SKILL.md",
-    "fireflies-transcript": "skills/research-and-web/fireflies-transcript/SKILL.md",
-    "online-shopping": "skills/research-and-web/online-shopping/SKILL.md",
-    "varied-search": "skills/research-and-web/varied-search/SKILL.md",
-    "who-is-this": "skills/research-and-web/who-is-this/SKILL.md",
-    "distribute-skill-to-all-agents": "skills/skill-authoring/distribute-skill-to-all-agents/SKILL.md",
-    "effective-agent-skills": "skills/skill-authoring/effective-agent-skills/SKILL.md",
-    "push-skills": "skills/skill-authoring/push-skills/SKILL.md",
-    "4x4": "skills/thinking-and-docs/4x4/SKILL.md",
-    "adr-verbatim": "skills/thinking-and-docs/adr-verbatim/SKILL.md",
-    "ask-then-build": "skills/thinking-and-docs/ask-then-build/SKILL.md",
-    "before-building": "skills/thinking-and-docs/before-building/SKILL.md",
-    "better-prompt": "skills/thinking-and-docs/better-prompt/SKILL.md",
-    "decisions": "skills/thinking-and-docs/decisions/SKILL.md",
-    "designs": "skills/thinking-and-docs/designs/SKILL.md",
-    "file-tree": "skills/thinking-and-docs/file-tree/SKILL.md",
-    "image-prompt": "skills/thinking-and-docs/image-prompt/SKILL.md",
-    "keep-track": "skills/thinking-and-docs/keep-track/SKILL.md",
-    "read-all-adrs": "skills/thinking-and-docs/read-all-adrs/SKILL.md",
-    "remind": "skills/thinking-and-docs/remind/SKILL.md",
-    "rename": "skills/thinking-and-docs/rename/SKILL.md",
-    "save-idea": "skills/thinking-and-docs/save-idea/SKILL.md",
-    "signal-from-expert": "skills/thinking-and-docs/signal-from-expert/SKILL.md",
-    "stop-overthinking": "skills/thinking-and-docs/stop-overthinking/SKILL.md",
-    "teach": "skills/thinking-and-docs/teach/SKILL.md"
+    "4x4": "skills/4x4/SKILL.md",
+    "adr-verbatim": "skills/adr-verbatim/SKILL.md",
+    "anti-sleep": "skills/anti-sleep/SKILL.md",
+    "ask-then-build": "skills/ask-then-build/SKILL.md",
+    "bb-cli": "skills/bb-cli/SKILL.md",
+    "bb-plugins": "skills/bb-plugins/SKILL.md",
+    "before-building": "skills/before-building/SKILL.md",
+    "better-prompt": "skills/better-prompt/SKILL.md",
+    "boat": "skills/boat/SKILL.md",
+    "cmux": "skills/cmux/SKILL.md",
+    "codex-subagent": "skills/codex-subagent/SKILL.md",
+    "decisions": "skills/decisions/SKILL.md",
+    "deep-research": "skills/deep-research/SKILL.md",
+    "deep-scrape": "skills/deep-scrape/SKILL.md",
+    "deepapi": "skills/deepapi/SKILL.md",
+    "designs": "skills/designs/SKILL.md",
+    "domain-checker": "skills/domain-checker/SKILL.md",
+    "effective-agent-skills": "skills/effective-agent-skills/SKILL.md",
+    "fable-review": "skills/fable-review/SKILL.md",
+    "fable-safe-prompt": "skills/fable-safe-prompt/SKILL.md",
+    "file-tree": "skills/file-tree/SKILL.md",
+    "fireflies-transcript": "skills/fireflies-transcript/SKILL.md",
+    "gemini-review": "skills/gemini-review/SKILL.md",
+    "git-worktree": "skills/git-worktree/SKILL.md",
+    "github-outside-sandbox": "skills/github-outside-sandbox/SKILL.md",
+    "global-agent-guardrails": "skills/global-agent-guardrails/SKILL.md",
+    "goal-loop": "skills/goal-loop/SKILL.md",
+    "gpt-review": "skills/gpt-review/SKILL.md",
+    "handoff": "skills/handoff/SKILL.md",
+    "herdr": "skills/herdr/SKILL.md",
+    "image-prompt": "skills/image-prompt/SKILL.md",
+    "keep-track": "skills/keep-track/SKILL.md",
+    "kimi-review": "skills/kimi-review/SKILL.md",
+    "larp-detector": "skills/larp-detector/SKILL.md",
+    "muse-review": "skills/muse-review/SKILL.md",
+    "nagent": "skills/nagent/SKILL.md",
+    "occams-razor": "skills/occams-razor/SKILL.md",
+    "openrouter": "skills/openrouter/SKILL.md",
+    "persistent-localhost": "skills/persistent-localhost/SKILL.md",
+    "prompt-for-others": "skills/prompt-for-others/SKILL.md",
+    "read-all-adrs": "skills/read-all-adrs/SKILL.md",
+    "remind": "skills/remind/SKILL.md",
+    "rename": "skills/rename/SKILL.md",
+    "rename-process": "skills/rename-process/SKILL.md",
+    "repo-sync": "skills/repo-sync/SKILL.md",
+    "risky-changes": "skills/risky-changes/SKILL.md",
+    "self-archive": "skills/self-archive/SKILL.md",
+    "setup-help": "skills/setup-help/SKILL.md",
+    "state": "skills/state/SKILL.md",
+    "stop-overthinking": "skills/stop-overthinking/SKILL.md",
+    "total-review": "skills/total-review/SKILL.md",
+    "varied-search": "skills/varied-search/SKILL.md"
   },
   "excluded": {
     "4x4": {
@@ -119,18 +109,6 @@
       "reason": "Separate paid sandbox platform; no established Boat requirement.",
       "alternatives": []
     },
-    "browser-harness": {
-      "reason": "Additional browser runtime and service lifecycle; existing browser tools cover current needs.",
-      "alternatives": [
-        "evidence-driven-testing"
-      ]
-    },
-    "browser-use": {
-      "reason": "Alternative browser stack with local or paid remote setup; defer until needed.",
-      "alternatives": [
-        "evidence-driven-testing"
-      ]
-    },
     "cmux": {
       "reason": "Optional terminal product integration; no current cmux requirement.",
       "alternatives": []
@@ -140,12 +118,6 @@
       "alternatives": [
         "swarm",
         "agent-watchdog"
-      ]
-    },
-    "cua-driver": {
-      "reason": "Additional desktop automation stack; use existing host UI tools.",
-      "alternatives": [
-        "evidence-driven-testing"
       ]
     },
     "decisions": {
@@ -175,10 +147,6 @@
         "visual-edit"
       ]
     },
-    "distribute-skill-to-all-agents": {
-      "reason": "The repository already has a conflict-safe portable installer; avoid blanket global synchronization.",
-      "alternatives": []
-    },
     "domain-checker": {
       "reason": "Useful standalone utility, but domain naming is not a current SellerFi/Jstack gap.",
       "alternatives": []
@@ -206,6 +174,12 @@
     "fireflies-transcript": {
       "reason": "Needs a Fireflies account and meeting access; no current integration requirement.",
       "alternatives": []
+    },
+    "gemini-review": {
+      "reason": "Provider-specific review requires Cloudroom tooling and hardcoded model routing; existing review workflows cover the task.",
+      "alternatives": [
+        "thermos"
+      ]
     },
     "git-worktree": {
       "reason": "Duplicate task isolation with Cloudroom-specific routing.",
@@ -277,13 +251,12 @@
         "swarm"
       ]
     },
-    "new-grok-bot": {
-      "reason": "Separate bot product and deployment workflow; no current requirement.",
-      "alternatives": []
-    },
-    "online-shopping": {
-      "reason": "Consumer shopping workflow outside the engineering collection.",
-      "alternatives": []
+    "occams-razor": {
+      "reason": "Conciseness and evidence guidance overlaps existing principles; do not require uncalibrated confidence percentages.",
+      "alternatives": [
+        "principle-subtract-before-you-add",
+        "principle-attack-the-premise"
+      ]
     },
     "openrouter": {
       "reason": "Provider integration should be added when a project actually uses OpenRouter.",
@@ -294,12 +267,6 @@
     "persistent-localhost": {
       "reason": "Persistent macOS service and port-management changes need a specific operational requirement.",
       "alternatives": []
-    },
-    "push-skills": {
-      "reason": "Personal private-to-public mirror pipeline and global instructions are not this repo's publishing contract.",
-      "alternatives": [
-        "make-pr-easy-to-review"
-      ]
     },
     "read-all-adrs": {
       "reason": "Unconditional full-corpus loading conflicts with selective context use.",
@@ -330,14 +297,6 @@
         "make-pr-easy-to-review"
       ]
     },
-    "reset-cursor-acp": {
-      "reason": "Host-specific recovery, including an all-agent kill option; do not bundle globally.",
-      "alternatives": []
-    },
-    "save-idea": {
-      "reason": "Hardcoded ideas repository, content taxonomy, and automatic publication do not fit this collection.",
-      "alternatives": []
-    },
     "self-archive": {
       "reason": "Cloudroom-specific lifecycle action; use the current host's archive tool.",
       "alternatives": []
@@ -346,20 +305,17 @@
       "reason": "Conversational formatting preference; not a missing engineering workflow.",
       "alternatives": []
     },
-    "signal-from-expert": {
-      "reason": "DeepAPI dependency and full-source archival add scope and permissions beyond current needs.",
-      "alternatives": []
+    "state": {
+      "reason": "A short progress recap is already covered by existing status and handoff workflows.",
+      "alternatives": [
+        "quick-recap",
+        "handoff"
+      ]
     },
     "stop-overthinking": {
       "reason": "A communication preference overlaps existing practical decision principles.",
       "alternatives": [
         "principle-laziness-protocol"
-      ]
-    },
-    "teach": {
-      "reason": "Name collision with the existing Jstack teaching workflow.",
-      "alternatives": [
-        "teach"
       ]
     },
     "total-review": {
@@ -372,76 +328,62 @@
     "varied-search": {
       "reason": "Fixed quotas of DeepAPI searches add cost without a task-specific evidence need.",
       "alternatives": []
-    },
-    "who-is-this": {
-      "reason": "DeepAPI people profiling is outside the delivery scope.",
-      "alternatives": []
     }
   },
   "source_sha256": {
-    "LICENSE": "1bd321a3b9cfa8d4af2105e20edd69d830df0b28e83a1b0255558f888e493981",
-    "skills/agent-orchestration/bb-cli/SKILL.md": "ce194029318b49f499f63b8e68c66ad1664288fb713281b19b5a8b89b713940d",
-    "skills/agent-orchestration/bb-plugins/SKILL.md": "70eff09b88ffd029ff0f134d879fa0f6a39f5afbd5dae4c14fed7272257ff0d2",
-    "skills/agent-orchestration/cmux/SKILL.md": "57dae426aabc7bf7a1501996b41ef7bf192c9312ec53106eb40c08d9a7a1256c",
-    "skills/agent-orchestration/codex-subagent/SKILL.md": "4774beda28dec0d648fc7f9bffd81287747ddd0c1dc70165240ef1042fbc78c5",
-    "skills/agent-orchestration/fable-review/SKILL.md": "fd4d52571464e70f5db32b07aa0a4c1c1b392be328b24c08e97f047bc2c743a4",
-    "skills/agent-orchestration/fable-safe-prompt/SKILL.md": "70c601fd9157f09304f3175cdd163045e3d11db8977b77c6ebd0e070d6a28a9c",
-    "skills/agent-orchestration/git-worktree/SKILL.md": "db85509c9258cde2bec673a24f79e3d0284feba6c5dd937140696191ae115300",
-    "skills/agent-orchestration/goal-loop/SKILL.md": "2e6120ad119e90aecb95dff7b561f0781d7ae41818c444985160faa2ded220de",
-    "skills/agent-orchestration/gpt-review/SKILL.md": "e9ecdae1f9c47397f5d0fe62b3e0d02bc4c2d8b06aef1e3b75b748a297edffe0",
-    "skills/agent-orchestration/handoff/SKILL.md": "fd82044e86b91a8d4dfdc2ac9550430f8ddde0c3d0da9acc59326402697f8690",
-    "skills/agent-orchestration/herdr/SKILL.md": "c8c535fae32c969045ce6e3bb526f2dee61e911c5bb634bbdb629f08e3c70699",
-    "skills/agent-orchestration/kimi-review/SKILL.md": "9d93cc470ca68df8c3838b448f30e0aee77231bf46482bcb08693bf954a94b3e",
-    "skills/agent-orchestration/larp-detector/SKILL.md": "668262bc03ab81c41ae47da6184bd5bddaa452891969b4c758305e4fd40c3292",
-    "skills/agent-orchestration/muse-review/SKILL.md": "4f14ed58e756ab2ea13265f36e7e3c27a9f5f578eae5952b81ba2284edeb9167",
-    "skills/agent-orchestration/nagent/SKILL.md": "bb0ca14c305f19739e08e44143d861cca40dcf78d8aabce52b23cc3ac88b025a",
-    "skills/agent-orchestration/new-grok-bot/SKILL.md": "197ecc754c644f96b2ebfea17123e3a8e1b2a660c3101f53c5361e58a3f2bad8",
-    "skills/agent-orchestration/reset-cursor-acp/SKILL.md": "36eff04455b7cc6b9e19826892369046d5c72491259e1586c4730ea30f8aa490",
-    "skills/agent-orchestration/self-archive/SKILL.md": "d38411a982ab5147b7a7223f8d65b49b493b600a79f2a0464cadb1c0f61515f2",
-    "skills/agent-orchestration/total-review/SKILL.md": "011098d03fc8bc9cacbc0ba2e620b6105c47b56613fb5b3ba692829deebea4cf",
-    "skills/ops-and-setup/anti-sleep/SKILL.md": "b5f8bda0a4a6a1fc1c1e84f151e6b64826da2524593444716eec7ed909a989f0",
-    "skills/ops-and-setup/boat/SKILL.md": "fbe7969049c923904f2e427e0f78174a66268b35c12463e6a8ade67fc21c44ba",
-    "skills/ops-and-setup/create-readonly-db-role/SKILL.md": "f05de1728a5b2a3d9466eb70ddff2c647ead71fada85fa66f040184c791602c0",
-    "skills/ops-and-setup/cua-driver/SKILL.md": "0fdff8550306b9b6171d64a501293e4d80bcde7db0f019dac5127dc27eec8fb0",
-    "skills/ops-and-setup/github-outside-sandbox/SKILL.md": "6c2998193728a64bd5ede9076a015c928d1f91ae903ab95379452ee4a835c37f",
-    "skills/ops-and-setup/global-agent-guardrails/SKILL.md": "82b1d277723d972d07521ece2e893e308ac0e2e0011d3e3b0ea5051a1db9b93e",
-    "skills/ops-and-setup/openrouter/SKILL.md": "fd8d38483bc256137ab17caca68e7deb44c33237eb3f983dc063afa0ef8ee320",
-    "skills/ops-and-setup/persistent-localhost/SKILL.md": "bc6e550d20b4867ffd392ac0fd3776481ad7c859933156d91461c11f126488c8",
-    "skills/ops-and-setup/prompt-for-others/SKILL.md": "ee0191b81397fad76dad05e95393820c23ce90a284e69f6d0707df803543ddae",
-    "skills/ops-and-setup/rename-process/SKILL.md": "4834a4e6a48c866b1f2135ec28b08bedb747ef635287ca0c9fd61b4ecccbc1b7",
-    "skills/ops-and-setup/repo-sync/SKILL.md": "96d3674c6587d11c39405f7c15c4d3b1f49fe901dad35b425ef14cf9a538c1a3",
-    "skills/ops-and-setup/risky-changes/SKILL.md": "bdb459b6c7430d8580b3461f18fb8ffd4a9fe88bbb6b2c6211c1463ddca2a9a8",
-    "skills/ops-and-setup/setup-help/SKILL.md": "7e94fc532625600674b2bf7c3039bfb11bd40295fce493b68c58ec3a026cc203",
-    "skills/research-and-web/browser-harness/SKILL.md": "ab0ed9c1d81537312012b81cdbd26b7b8cdf8cc22ce75f671dd827bc5b4e3a20",
-    "skills/research-and-web/browser-use/SKILL.md": "58d07219a900116242ce948253bf1d6ebd84d9a5b0743e3e1e5609f0f8296a51",
-    "skills/research-and-web/deep-research/SKILL.md": "88292aef3bef8eeec0eabb4ad0193760d4ffa425daa3d364f8b4699dfefe4e9f",
-    "skills/research-and-web/deep-scrape/SKILL.md": "e7bc0d9c50ebf063ce02f7407053e96a8f9440dc494e79d9b93222ee68ac1e6d",
-    "skills/research-and-web/deepapi/SKILL.md": "dd8579ab736fbba455479a2d48f6cd71483fe6d3dadbcff13397081e22b76a23",
-    "skills/research-and-web/domain-checker/SKILL.md": "ca23a3747f7dc9106bcf534ba32a25bcececa3d29e0a5b8743c92d91fb3a2c29",
-    "skills/research-and-web/fireflies-transcript/SKILL.md": "43b6a775941b37e46a9c6530137c94150c537e2c0029fa31216e031305f81f3e",
-    "skills/research-and-web/online-shopping/SKILL.md": "4e89a89af9d2aee581129030312a9ef90dd889f22ecb6f9bc4ce53b213540028",
-    "skills/research-and-web/varied-search/SKILL.md": "d4e9b5111b44b5d2d18f9abb5e2489d1525d04d35ad84f174da0e1f9ecfd2fdf",
-    "skills/research-and-web/who-is-this/SKILL.md": "e4ae44bef96114b75fa3e960f8356d1df42cf31793eb66263720ddd583f2e416",
-    "skills/skill-authoring/distribute-skill-to-all-agents/SKILL.md": "279e5bcb8251054838580f103ec4a41a7be4d66860fa02b6f73d83057d46a4e6",
-    "skills/skill-authoring/effective-agent-skills/SKILL.md": "16545d0124875443925ddd9a46861073f575b4c49214d7d2d1071aae0aa9db08",
-    "skills/skill-authoring/push-skills/SKILL.md": "9eacf360a3e70b44d452f8ce4cab3af459846991f1f69b93fcd34b251e5f3aae",
-    "skills/thinking-and-docs/4x4/SKILL.md": "66c48195707ac2d88bf13e1aec71f7cee39daa827a2aeff87b6294770f347144",
-    "skills/thinking-and-docs/adr-verbatim/SKILL.md": "a3bd3f30d9ced5739bdb36b11eff172a20ae59c653f6df1906241d4373a72ec3",
-    "skills/thinking-and-docs/ask-then-build/SKILL.md": "f3d8b16fb3995021a57ab2f0f2f64f90f3da435a97e83ec370b7ca09acf1af7f",
-    "skills/thinking-and-docs/before-building/SKILL.md": "311dc762c6bdf92911ffb0c25eaeeaa739194096d623a8407c00022b2377d780",
-    "skills/thinking-and-docs/better-prompt/SKILL.md": "2c40a34a0fedb068f707842f0e41ea1accddcdbbfd62e7092b9292ccf77ba84f",
-    "skills/thinking-and-docs/decisions/SKILL.md": "14f18b4cb52af22e77bb0cd140f377d1113e4eef392a0f6c369b6505c38f663b",
-    "skills/thinking-and-docs/designs/SKILL.md": "6083313aa115ddeb56b1235d9809abf8bc84c3c6c44441d42b6ce7dd6a3c0579",
-    "skills/thinking-and-docs/file-tree/SKILL.md": "cb6ff82c45d8db63773e9c281ec139d282aed5409179b549be4dc7671304a17a",
-    "skills/thinking-and-docs/image-prompt/SKILL.md": "bed2db59a1e4cb608cf119cf9d86a34352fb3415b477380fa3964edee335354c",
-    "skills/thinking-and-docs/keep-track/SKILL.md": "dcb61217b47e350cf9a437aedecabb1e36417eaebd8010207707e06b1de6f933",
-    "skills/thinking-and-docs/read-all-adrs/SKILL.md": "b72e7f7400270513c52b0990c31834b89d14b76b40497813a7f675e508dd6634",
-    "skills/thinking-and-docs/remind/SKILL.md": "9d9f3d25ed6deb2201a4d2f55e10887a2edecc2e92539653454651f6bd8207ff",
-    "skills/thinking-and-docs/rename/SKILL.md": "78079a00442e9bdc9cbe9c23aa392eb3f47e77e4e256e9fb66e845cf50d6a679",
-    "skills/thinking-and-docs/save-idea/SKILL.md": "00c0ca7575382fd67e8c7d850e23a919bb9a8d69d893b75b26145372b118dd31",
-    "skills/thinking-and-docs/signal-from-expert/SKILL.md": "35005c2070a23bbe8466027ff7f51a71c0688d72d58cd2116bfdfba2defcddbe",
-    "skills/thinking-and-docs/stop-overthinking/SKILL.md": "af2b12af6efd9c4b5aca49490d9e6fd6bfaf95ac8b82ab3dbd119bea2ae6397c",
-    "skills/thinking-and-docs/teach/SKILL.md": "ee1bb44d4f45ee66d9257ffc5d1cb2ddc244ca6f58da6c30abd8e6b7fdbb89ac"
+    "skills/4x4/SKILL.md": "8b18c7ef2f92c12db73a3bd3004a27201d444385deb686cd71c85bd49cf431ba",
+    "skills/adr-verbatim/SKILL.md": "72c5c985aa35c9ff502eaa6676e0566aa5a80c8a993910116bb1beae64d8ba96",
+    "skills/anti-sleep/SKILL.md": "b5f8bda0a4a6a1fc1c1e84f151e6b64826da2524593444716eec7ed909a989f0",
+    "skills/ask-then-build/SKILL.md": "f3d8b16fb3995021a57ab2f0f2f64f90f3da435a97e83ec370b7ca09acf1af7f",
+    "skills/bb-cli/SKILL.md": "ce194029318b49f499f63b8e68c66ad1664288fb713281b19b5a8b89b713940d",
+    "skills/bb-plugins/SKILL.md": "70eff09b88ffd029ff0f134d879fa0f6a39f5afbd5dae4c14fed7272257ff0d2",
+    "skills/before-building/SKILL.md": "311dc762c6bdf92911ffb0c25eaeeaa739194096d623a8407c00022b2377d780",
+    "skills/better-prompt/SKILL.md": "2c40a34a0fedb068f707842f0e41ea1accddcdbbfd62e7092b9292ccf77ba84f",
+    "skills/boat/SKILL.md": "84738f2595124985a783440b5be86dbb3d18d0357502d0b723173f8acaa58fd3",
+    "skills/cmux/SKILL.md": "57dae426aabc7bf7a1501996b41ef7bf192c9312ec53106eb40c08d9a7a1256c",
+    "skills/codex-subagent/SKILL.md": "4774beda28dec0d648fc7f9bffd81287747ddd0c1dc70165240ef1042fbc78c5",
+    "skills/decisions/SKILL.md": "14f18b4cb52af22e77bb0cd140f377d1113e4eef392a0f6c369b6505c38f663b",
+    "skills/deep-research/SKILL.md": "a5651249b918ce305a27bc5f9663a00712c1e95acceef77eaba871a10d54a0e9",
+    "skills/deep-scrape/SKILL.md": "c6083ff27de21bb6a142c189cc24c6144d44eea268ed68684e29b9dd084a65da",
+    "skills/deepapi/SKILL.md": "96117b0e13f2209efd195794b75ce0ac7e8d005d79e6b34d18004a2a47126871",
+    "skills/designs/SKILL.md": "ef04bd383b4c8bc282e54f374c7cc141bb04c9ee1cae3dc1c204496c218d73b8",
+    "skills/domain-checker/SKILL.md": "ca23a3747f7dc9106bcf534ba32a25bcececa3d29e0a5b8743c92d91fb3a2c29",
+    "skills/effective-agent-skills/SKILL.md": "cf08b25171cfce7ea312fd6955cd2c1842583b6ef6d4f8de646ea4bbec65826d",
+    "skills/fable-review/SKILL.md": "513cf3c89de5c4d88354a28866f2b9c167baf5cf9092eb5bae5b6d9645011165",
+    "skills/fable-safe-prompt/SKILL.md": "70c601fd9157f09304f3175cdd163045e3d11db8977b77c6ebd0e070d6a28a9c",
+    "skills/file-tree/SKILL.md": "cb6ff82c45d8db63773e9c281ec139d282aed5409179b549be4dc7671304a17a",
+    "skills/fireflies-transcript/SKILL.md": "1bb21f1f706b7b27cea3dffbbe1a8fc7876ca0aba88a6da966cdb95e523de04f",
+    "skills/gemini-review/SKILL.md": "f98ab3a5743e2170ef0451fb8094d70676b5425549b0e116736791712a13b891",
+    "skills/git-worktree/SKILL.md": "db85509c9258cde2bec673a24f79e3d0284feba6c5dd937140696191ae115300",
+    "skills/github-outside-sandbox/SKILL.md": "6c2998193728a64bd5ede9076a015c928d1f91ae903ab95379452ee4a835c37f",
+    "skills/global-agent-guardrails/SKILL.md": "7ab20c61690580f6e76363bc4c1eec816600b4daa472e33c861ba2c14f7221bb",
+    "skills/goal-loop/SKILL.md": "dec4f693045a565b4f27c65c9c300d2c7609d6d75c57041ab3b7ce7986b75956",
+    "skills/gpt-review/SKILL.md": "45e5bd5a1bb920f46464aae8fc2c8807749f15ca16842946c1b6e352eeb65337",
+    "skills/handoff/SKILL.md": "fd82044e86b91a8d4dfdc2ac9550430f8ddde0c3d0da9acc59326402697f8690",
+    "skills/herdr/SKILL.md": "fd990f29559e50ae9aae47479a63a71d6900b33da26f74251b7a37cc8ca6a12c",
+    "skills/image-prompt/SKILL.md": "5f60898df44e3e23d8ed405c5ea387a8cd746564795b78f4d4fbc349a157666b",
+    "skills/keep-track/SKILL.md": "dcb61217b47e350cf9a437aedecabb1e36417eaebd8010207707e06b1de6f933",
+    "skills/kimi-review/SKILL.md": "d64eef507b3461c43cbd4f254b148605178b01275bb61ee133731d973ebcbb79",
+    "skills/larp-detector/SKILL.md": "668262bc03ab81c41ae47da6184bd5bddaa452891969b4c758305e4fd40c3292",
+    "skills/muse-review/SKILL.md": "801a07f54bbccb1486a1eea75953b1052e962486c86d14ff74a71beca859fa66",
+    "skills/nagent/SKILL.md": "24a0e13e3324046315bb040ca7d44868597b280bfc8639f6345053223bae8dc3",
+    "skills/occams-razor/SKILL.md": "7f38528d63b5650164181061dda2265f0f8ef051376aa538d1b787582c509e48",
+    "skills/openrouter/SKILL.md": "fd8d38483bc256137ab17caca68e7deb44c33237eb3f983dc063afa0ef8ee320",
+    "skills/persistent-localhost/SKILL.md": "bc6e550d20b4867ffd392ac0fd3776481ad7c859933156d91461c11f126488c8",
+    "skills/prompt-for-others/SKILL.md": "ee0191b81397fad76dad05e95393820c23ce90a284e69f6d0707df803543ddae",
+    "skills/read-all-adrs/SKILL.md": "c024ebd2a7f17ea66976ff6aff65d1c6db8c8266b2781de83421557cef9d4da9",
+    "skills/remind/SKILL.md": "6e6850f569cc1b04959d7e933f2a7bfbd00c90fb1e9fea9b159721f671c2603b",
+    "skills/rename/SKILL.md": "78079a00442e9bdc9cbe9c23aa392eb3f47e77e4e256e9fb66e845cf50d6a679",
+    "skills/rename-process/SKILL.md": "4834a4e6a48c866b1f2135ec28b08bedb747ef635287ca0c9fd61b4ecccbc1b7",
+    "skills/repo-sync/SKILL.md": "96d3674c6587d11c39405f7c15c4d3b1f49fe901dad35b425ef14cf9a538c1a3",
+    "skills/risky-changes/SKILL.md": "bdb459b6c7430d8580b3461f18fb8ffd4a9fe88bbb6b2c6211c1463ddca2a9a8",
+    "skills/self-archive/SKILL.md": "d38411a982ab5147b7a7223f8d65b49b493b600a79f2a0464cadb1c0f61515f2",
+    "skills/setup-help/SKILL.md": "7e94fc532625600674b2bf7c3039bfb11bd40295fce493b68c58ec3a026cc203",
+    "skills/state/SKILL.md": "fea6e0c9ede0724be85e7cda9f0eca56009af6e309c091efdeda89ffa9b128ed",
+    "skills/stop-overthinking/SKILL.md": "af2b12af6efd9c4b5aca49490d9e6fd6bfaf95ac8b82ab3dbd119bea2ae6397c",
+    "skills/total-review/SKILL.md": "963f2b33bc71a5f89ad3d77e3e0161955ce9bf268db140356e32b002d7b03ebc",
+    "skills/varied-search/SKILL.md": "d4e9b5111b44b5d2d18f9abb5e2489d1525d04d35ad84f174da0e1f9ecfd2fdf",
+    "LICENSE": "1bd321a3b9cfa8d4af2105e20edd69d830df0b28e83a1b0255558f888e493981"
   },
   "integration": [
     "Five standalone adaptations; no upstream scripts, hooks, or global instructions imported",
@@ -449,6 +391,97 @@
     "Replaced broad database grants and RLS bypass examples with least-privilege preparation and fixture verification",
     "Removed fixed case counts, mandatory waits, personal paths, and automatic external actions",
     "Shortened four core descriptions without changing their workflow bodies; discovery budget remains 8000 bytes",
-    "Manual source review required for updates; no automatic overwrite"
-  ]
+    "Manual source review required for updates; no automatic overwrite",
+    "Current active inventory uses flattened source paths; removed read-only database skill retains its historical source and license receipts"
+  ],
+  "retained": {
+    "create-readonly-db-role": {
+      "commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "source_path": "skills/ops-and-setup/create-readonly-db-role/SKILL.md",
+      "source_sha256": "f05de1728a5b2a3d9466eb70ddff2c647ead71fada85fa66f040184c791602c0",
+      "license_path": "LICENSE",
+      "license_sha256": "1bd321a3b9cfa8d4af2105e20edd69d830df0b28e83a1b0255558f888e493981",
+      "reason": "Removed from current upstream. Retain the locally adapted least-privilege PostgreSQL workflow and its last valid source revision."
+    }
+  },
+  "removed_or_archived": {
+    "new-grok-bot": {
+      "previous_path": "skills/agent-orchestration/new-grok-bot/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "197ecc754c644f96b2ebfea17123e3a8e1b2a660c3101f53c5361e58a3f2bad8",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "reset-cursor-acp": {
+      "previous_path": "skills/agent-orchestration/reset-cursor-acp/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "36eff04455b7cc6b9e19826892369046d5c72491259e1586c4730ea30f8aa490",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "create-readonly-db-role": {
+      "previous_path": "skills/ops-and-setup/create-readonly-db-role/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "f05de1728a5b2a3d9466eb70ddff2c647ead71fada85fa66f040184c791602c0",
+      "decision": "Retain local adaptation at its historical source revision."
+    },
+    "cua-driver": {
+      "previous_path": "skills/ops-and-setup/cua-driver/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "0fdff8550306b9b6171d64a501293e4d80bcde7db0f019dac5127dc27eec8fb0",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "browser-harness": {
+      "previous_path": "skills/research-and-web/browser-harness/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "ab0ed9c1d81537312012b81cdbd26b7b8cdf8cc22ce75f671dd827bc5b4e3a20",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "browser-use": {
+      "previous_path": "skills/research-and-web/browser-use/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "58d07219a900116242ce948253bf1d6ebd84d9a5b0743e3e1e5609f0f8296a51",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "online-shopping": {
+      "previous_path": "skills/research-and-web/online-shopping/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "4e89a89af9d2aee581129030312a9ef90dd889f22ecb6f9bc4ce53b213540028",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "who-is-this": {
+      "previous_path": "skills/research-and-web/who-is-this/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "e4ae44bef96114b75fa3e960f8356d1df42cf31793eb66263720ddd583f2e416",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "distribute-skill-to-all-agents": {
+      "previous_path": "skills/skill-authoring/distribute-skill-to-all-agents/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "279e5bcb8251054838580f103ec4a41a7be4d66860fa02b6f73d83057d46a4e6",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "push-skills": {
+      "previous_path": "skills/skill-authoring/push-skills/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "9eacf360a3e70b44d452f8ce4cab3af459846991f1f69b93fcd34b251e5f3aae",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "save-idea": {
+      "previous_path": "skills/thinking-and-docs/save-idea/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "00c0ca7575382fd67e8c7d850e23a919bb9a8d69d893b75b26145372b118dd31",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "signal-from-expert": {
+      "previous_path": "skills/thinking-and-docs/signal-from-expert/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "35005c2070a23bbe8466027ff7f51a71c0688d72d58cd2116bfdfba2defcddbe",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    },
+    "teach": {
+      "previous_path": "skills/thinking-and-docs/teach/SKILL.md",
+      "previous_commit": "8aa01cf45110ae378bdf5c319cd41ac8fdbdf448",
+      "previous_sha256": "ee1bb44d4f45ee66d9257ffc5d1cb2ddc244ca6f58da6c30abd8e6b7fdbb89ac",
+      "decision": "No local import; retain the prior exclusion decision as historical context."
+    }
+  }
 }

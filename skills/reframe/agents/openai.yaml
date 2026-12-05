@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Find precise terms for a problem from checked sources"
+  default_prompt: "Use $reframe to handle this task with the Jstack workflow and return a verified result."

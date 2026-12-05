@@ -1,9 +1,9 @@
 # Builder.io skills integration review
 
 The initial integration below is historical. The current revision is
-`f4f10b8d513476c24bd995ceac5294bcdd6ee15c`, with 25 skills.
-See the [November 5 refresh](UPSTREAM_REFRESH_2026-11-05.md) for orchestration,
-app-hosting, and validation changes.
+`d5f5b84927772e670ec500ed0f3210c25b422243`, with 26 skills.
+See the [December 5 refresh](BUILDER_MATT_REFRESH_2026-12-05.md) for Remix,
+app-hosting, visual review, and refresh reliability changes.
 
 ## Review scope
 

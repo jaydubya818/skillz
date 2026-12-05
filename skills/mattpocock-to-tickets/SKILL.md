@@ -5,7 +5,7 @@ license: MIT
 disable-model-invocation: true
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: to-tickets
   upstream-status: published
   adaptation: namespaced-port
@@ -102,9 +102,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 

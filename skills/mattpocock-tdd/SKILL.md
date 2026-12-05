@@ -4,7 +4,7 @@ description: "Build with red-green-refactor."
 license: MIT
 metadata:
   source: mattpocock/skills
-  source-commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  source-commit: f72828b1963140a33111a18bb3c4c64ebac305bc
   upstream-name: tdd
   upstream-status: published
   adaptation: namespaced-port
@@ -54,4 +54,4 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It belongs to the review stage (see the `mattpocock-code-review` skill), not the red → green implementation cycle.

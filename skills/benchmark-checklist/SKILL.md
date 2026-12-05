@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: jstack-maintainers
   source: michael-denyer/pstack-claude
-  source-version: "0.9.130"
-  source-commit: d88063f3355a5ecff0e6dbb890a11bab4b08bc2e
+  source-version: "0.9.177"
+  source-commit: 12c312016126ccb7243fb2e8103580ffbb1e0dde
   owner: software-factory
   risk: low
   capabilities: jstack,engineering-workflow
@@ -17,6 +17,8 @@ metadata:
 Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code.
 
 For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7, and say that it is one run. Skip the rest unless that run looks wrong. A choice between options is never a ballpark.
+
+When someone else measured the number, such as a subagent or a teammate, rerun it or ask the measurer for the run count, range, limiter, error count, whether each side was tuned, and whether the work ran inside the timed region, then answer the questions from that. If you can do neither, report the number as unvetted, name the questions it leaves open, and don't argue a plan from it as if it were vetted.
 
 ## Before you run anything
 
@@ -39,7 +41,7 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 - Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
 - Give the number with its unit, the run count, the range, and the limiter. For example, "p50 41 ms → 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core."
 - Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, or when you could not check questions 4 and 7. Name the gap.
-- Keep a PR body to one primary number, per the **Opening a PR** playbook. Put the runs, range, and limiter evidence in a linked artifact or notes file.
+- Keep a PR body to one primary number. Put the runs, range, and limiter evidence in a linked artifact or notes file.
 
 ## Other perf material
 

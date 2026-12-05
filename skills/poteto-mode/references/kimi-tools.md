@@ -1,5 +1,7 @@
 # Kimi Code CLI tool mapping for pstack
 
+Skillz packages skills and companion agents, not the native pstack plugin described in this reference. Hooks, extensions, automatic routing, and native plugin namespaces below apply only to a separately installed upstream integration. Use the skill and agent names the active runtime advertises. Keep Skillz's authority and model-selection rules from its runtime mapping.
+
 Kimi Code CLI loads pstack as a native plugin. Its tools differ from Claude Code's. Use the tools and parameters available in the current session if they differ from this guide.
 
 | Claude Code action | Kimi Code CLI action |
@@ -13,13 +15,13 @@ Kimi Code CLI loads pstack as a native plugin. Its tools differ from Claude Code
 | Track tasks with `TaskCreate` / `TaskUpdate`, or `TodoWrite` | `TodoList` with `todos`, each with a `title` and `status` |
 | `AskUserQuestion` | `AskUserQuestion`, or ask in the reply when the host cannot show questions |
 | `SendMessage` | Kimi has no tool to message a running agent. Wait for it with `WaitFor`, or stop it with `TaskStop` and continue it with `Agent`, setting `resume` to its ID. |
-| `ScheduleWakeup` and the `loop` skill | `CronCreate` with `cron`, `prompt`, and `recurring: false` for a one-time wake-up. When `KIMI_DISABLE_CRON=1` turns scheduled tasks off, say that scheduling is unavailable. |
+| `ScheduleWakeup` and the `loop` skill | `CronCreate` with `cron`, `prompt`, and `recurring: false` for a one-time wake-up. When `KIMI_DISABLE_CRON=1` turns scheduled tasks off, say that scheduling is unavailable. Nothing here shows that the task's `prompt` returns to this session after the turn ends, so count the session as unable to wake itself. |
 | `CLAUDE.md` | Follow Kimi's `AGENTS.md` instructions and any project instructions the user supplies. |
 | Search Claude Code transcripts under `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/` | `<KIMI_CODE_HOME>/session_index.jsonl` lists each session's `sessionDir` and `workDir`, and the session's transcript is `agents/main/wire.jsonl` in that `sessionDir`. Do not read Claude Code's projects directory, which holds Claude Code history, not this session's. |
 | `plugin-dev:skill-development` | Kimi ships no skill-authoring skill. Write a `SKILL.md` with the `name` and `description` frontmatter Kimi requires. |
 | Project skills under `.claude/skills/` | Kimi loads project skills from `.kimi-code/skills/` and `.agents/skills/`. |
 
-Kimi's built-in subagents do not themselves spawn children. When a Jstack skill names a plugin agent such as `software-factory-skills:poteto-agent`, which Kimi does not load, give the matching built-in agent its instructions in the prompt. `isolation: "worktree"` has no `Agent` parameter, so create a separate worktree for each concurrent writer.
+Kimi's built-in subagents do not themselves spawn children. When a Jstack skill names a plugin agent such as `software-factory-skills:poteto-agent` or `software-factory-skills:comment-sicko`, which Kimi does not load, give the matching built-in agent its instructions in the prompt. `isolation: "worktree"` has no `Agent` parameter, so create a separate worktree for each concurrent writer.
 
 Kimi's `AgentSwarm` runs only while the user has enabled swarm mode. When it is off, use separate `Agent` calls where the current tool contract permits them. The `Skill` tool has a maximum nesting depth of three; if a workflow exceeds it, read the next skill file directly and follow it.
 
@@ -31,10 +33,10 @@ Kimi does not load Claude Code plugin agent definitions through this package. Ki
 
 Skills name Claude model aliases; do not assume they are available on Kimi. Use only models advertised by the current `Agent` tool; if it has no `model` parameter, omit `model`. Omitting it uses the configured subagent default when present, otherwise the parent's model. Kimi does not expose a per-call effort parameter.
 
-Read `<KIMI_CODE_HOME>/jstack-models.md` before a skill that needs a role model (`architect`, `arena`, `how`, `interrogate`, `no-comments`, `poteto-mode`, `reflect`, `swarm`, `thermos`, `why`). KIMI_CODE_HOME defaults to `~/.kimi-code`. If the sheet is absent, omit `model`. For diverse-model panels, use available distinct models and report if diversity is unavailable. `setup-jstack` writes the model choices; `inherit-parent` and `auto` both omit `model`.
+Read `<KIMI_CODE_HOME>/jstack-models.md` before a skill that needs a role model (`arena`, `interrogate`, `no-comments`, `poteto-mode`, `swarm`, `thermos`). KIMI_CODE_HOME defaults to `~/.kimi-code`. If the sheet is absent, omit `model`. For diverse-model panels, use available distinct models and report if diversity is unavailable. `setup-jstack` writes the model choices; `inherit-parent` and `auto` both omit `model`.
 
 ## Per-skill notes
 
 | Skill | On Kimi Code CLI |
 | --- | --- |
-| `why` | Run independent investigators with `Agent` where permitted and wait for their results. |
+| `why` | Answer from the commits and PR discussions you can read, and say what the record does not answer. |

@@ -6,7 +6,7 @@ compatibility: "Requires a built-in browser with native WebMCP support or a page
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: high
   capabilities: builderio,browser-page-tools

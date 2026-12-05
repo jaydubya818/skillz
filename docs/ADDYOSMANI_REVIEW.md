@@ -1,5 +1,32 @@
 # Addy Osmani skills integration review
 
+## December 5 refresh
+
+Reviewed all 26 source entrypoints at
+[`57d90c8b288b`](https://github.com/addyosmani/agent-skills/commit/57d90c8b288b6d87787e6451f24af6e095ef4488).
+The collection now adapts eight workflows. The new `accessibility-engineering`
+skill audits existing interfaces, verifies scanner findings, exercises keyboard
+and screen-reader behavior when available, and separates observations from
+untested conditions. Its local reference covers reflow, pointer targets, and
+an evidence record. It works without sibling skills or a repository-root persona.
+
+The refresh updates performance routing for pasted slow code, APG-based UI
+verification, CI runner compatibility and authenticated recovery, session-secret
+startup checks, and SSRF connection-time enforcement. Existing API, migration,
+and observability adaptations retain their local corrections. Current hashes
+and the full 26-skill selection are in the vendor manifest; the 18 previous
+exclusions remain applicable.
+
+| Upstream skill | Current decision |
+| --- | --- |
+| accessibility-engineering | Adapt. Add a focused audit/remediation workflow alongside UI construction. |
+
+The original review below records the initial integration. Counts and revisions
+in that section are historical. The current refresh is described in
+[the December source review](UPSTREAM_REFRESH_2026-12-05.md).
+
+## Original integration review
+
 The initial integration below is historical. The source was reviewed through
 `301b02b12bff98e4688e6984af6556802322bbde` on November 5. The curated rewrites
 retain their corrections and incorporate applicable CI, UI, and review guidance.

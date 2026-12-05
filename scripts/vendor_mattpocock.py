@@ -10,10 +10,11 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
+REVISION = "f72828b1963140a33111a18bb3c4c64ebac305bc"
 PREFIX = "mattpocock-"
 DESCRIPTIONS = {
     "ask-matt": "Choose a Matt Pocock skill or workflow.",
@@ -36,7 +37,8 @@ DESCRIPTIONS = {
     "triage": "Evaluate incoming issues and prepare agent-ready briefs.",
     "wayfinder": "Map a large effort as linked decision tickets.",
     "wizard": "Script human-only setup steps.",
-    "chief-of-staff": "Coordinate a long-running goal and a dated project wiki.",
+    "chief-of-staff": "Delegate work and maintain a dated project wiki.",
+    "perfect-docs": "Audit and build docs against source code.",
     "claude-handoff": "Hand work to a fresh Claude background agent.",
     "loop-me": "Interview the user to specify repeatable agent workflows.",
     "setup-ts-deep-modules": "Configure TypeScript module boundaries with dependency-cruiser.",
@@ -81,6 +83,7 @@ EXTRAS = {
     "setup-pre-commit": "Reuse existing hooks and formatters. Merge package scripts and staged-file rules without replacing unrelated checks. Use the repository's package manager and scope staging to this task.\n\n",
     "setup-ts-deep-modules": "This template assumes a flat package layout. Confirm that layout and preserve existing dependency-cruiser rules before adapting the config.\n\n",
     "migrate-to-shoehorn": "Install Shoehorn as a development dependency using the repository's package manager. Keep deliberately invalid fixtures in tests.\n\n",
+    "perfect-docs": "Use the project's existing docs stack and glossary. In an audit, report findings without changing files or CI. For authorized changes, verify links, examples, exports, and redirects against the source. Distinguish missing checks from checks that ran and failed.\n\n",
 }
 
 
@@ -88,6 +91,7 @@ def namespace(text: str, names: set[str]) -> str:
     for name in sorted(names, key=len, reverse=True):
         local = PREFIX + name
         text = re.sub(rf"(?<![\w-])([/$]){re.escape(name)}(?![\w-])", rf"\g<1>{local}", text)
+        text = re.sub(rf"`{re.escape(name)}`(?= skill\b)", f"`{local}`", text)
     lines = []
     for line in text.splitlines(keepends=True):
         if "Skill tool" in line or "skill folder" in line or "available skills" in line:
@@ -127,6 +131,29 @@ See [SKILL.md](SKILL.md) for instruction-writing guidance.
     # Template destinations belong to the consuming project, not this package.
     if name == "domain-modeling":
         text = re.sub(r"\[([^]]+)\]\((\./src/[^)]+)\)", r"\1 at `\2`", text)
+        text = text.replace(
+            'write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.',
+            'write a new ADR for the new decision and explain why the old approach changed. Follow the repository\'s ADR policy; by default retain the old ADR with a superseded status and reciprocal links. Do not delete decision history merely because the current code differs or an ADR is brief.',
+        )
+    if name == "chief-of-staff":
+        text = text.replace(
+            "Every change to your own setup and tools starts as an offer.",
+            "Reuse the user's existing authorization for setup repairs within the task. Offer changes outside that scope before making them.",
+        )
+    if name == "perfect-docs":
+        text = text.replace(
+            "It is a cycle in the learning graph.",
+            "It can make the reading order harder to follow; it is not necessarily a graph cycle.",
+        ).replace(
+            "A **forward mention** is a cycle: it relies on a concept the reader meets later.",
+            "A **forward mention** uses a concept before its explanation. That is an ordering issue; a cycle exists only when dependency edges lead back to the starting concept.",
+        ).replace(
+            "Every entry whose name is not a public export fails, so a rename or a deletion cannot leave a stale entry.",
+            "Every export entry whose name is not a public export fails, so a rename or a deletion cannot leave a stale entry. Check CLI, configuration, and environment-variable entries against their own option inventories instead of the export list.",
+        ).replace(
+            "The only blocks the check skips are blocks explicitly marked as not code: shell commands, program output, pseudo-code. The mark is explicit on each block.",
+            "Explicitly label shell commands, program output, and pseudocode as non-compiled examples. Check shell syntax and exercise runnable examples in an isolated fixture where appropriate; do not execute production setup or remote mutations just to validate documentation.",
+        )
     if name == "wayfinder":
         text = text.replace("[<closed ticket title>](link)", "<closed ticket title and URL>")
     if name == "setup-ts-deep-modules":
@@ -134,7 +161,7 @@ See [SKILL.md](SKILL.md) for instruction-writing guidance.
     return text
 
 
-def vendor(source: Path, root: Path = ROOT) -> None:
+def build_vendor(source: Path, root: Path) -> None:
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
     if revision != REVISION:
         raise ValueError(f"expected upstream {REVISION}, got {revision}")
@@ -221,8 +248,11 @@ license: MIT
             if resource.is_file():
                 output_hashes[resource.relative_to(root).as_posix()] = hashlib.sha256(resource.read_bytes()).hexdigest()
     receipt.update({
+        "commit": REVISION,
+        "reviewed_on": "2026-12-05",
         "integration_mode": "namespaced-port",
         "imported": sorted(PREFIX + name for name in names),
+        "source_paths": {name: path.relative_to(source).as_posix() for name, path in sorted(paths.items())},
         "name_map": {name: PREFIX + name for name in sorted(names)},
         "excluded": {},
         "explicit_only": explicit,
@@ -230,17 +260,34 @@ license: MIT
         "source_sha256": source_hashes,
         "output_sha256": output_hashes,
         "integration": [
-            "All 39 source skills and their supporting resources included under mattpocock- names",
+            f"All {len(names)} source skills and their supporting resources included under mattpocock- names",
             "Preserved upstream invocation policies and MIT notices",
             "Namespaced cross-skill commands, loader references, and UI prompts",
             "Added host tool mappings, scope limits, and targeted setup and debugging guidance",
-            "Marked eight upstream in-progress workflows as experimental",
+            f"Marked {len(experimental)} upstream in-progress workflows as experimental",
             "Project-output example links rendered as paths instead of broken package links",
             "Normalized frontmatter and discovery descriptions for portable catalog parsing",
             "Braced a wizard prompt variable to resolve ShellCheck SC1087",
+            "Preserved superseded ADR history and corrected docs dependency and coverage guidance",
+            "Namespaced plain skill references as well as commands and loader arguments",
+            "Validated all generated content in staging before replacing the collection",
         ],
     })
     (root / "vendor/mattpocock.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+
+def vendor(source: Path, root: Path = ROOT) -> None:
+    with tempfile.TemporaryDirectory(prefix=".mattpocock-stage-", dir=root) as temporary:
+        staged = Path(temporary)
+        (staged / "vendor").mkdir()
+        shutil.copy2(root / "vendor/mattpocock.json", staged / "vendor/mattpocock.json")
+        build_vendor(source, staged)
+        for source_skill in sorted((staged / "skills").iterdir()):
+            destination = root / "skills" / source_skill.name
+            if destination.exists():
+                shutil.rmtree(destination)
+            shutil.move(str(source_skill), destination)
+        shutil.copy2(staged / "vendor/mattpocock.json", root / "vendor/mattpocock.json")
 
 
 def main() -> None:

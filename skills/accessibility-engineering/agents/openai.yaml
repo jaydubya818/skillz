@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility engineering"
+  short_description: "Audit and fix accessibility barriers"
+  default_prompt: "Use $accessibility-engineering to audit this interface and fix verified accessibility barriers."

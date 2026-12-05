@@ -6,7 +6,7 @@ compatibility: "Hosted mode requires the Agent-Native Plan connector; local-file
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: medium
   capabilities: builderio,visual-planning

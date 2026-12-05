@@ -11,7 +11,9 @@ or companion agent that the active runtime does not expose.
   requirements.
 - Map an action to a native capability. Never pretend that an unavailable tool
   ran.
-- Run independent steps sequentially when delegation is unavailable or not authorized.
+- Run exploratory passes sequentially when delegation is unavailable or not
+  authorized, and label the limitation. A required independent review remains
+  incomplete until an independent reviewer runs.
 - Keep each writing worker on a separate branch or worktree when parallel work
   is available.
 - Use the active runtime's model identifiers. A Claude model slug is a role
@@ -39,24 +41,41 @@ Use these Codex equivalents:
 | Search text or files | `rg`, with `find` or `grep` as fallbacks |
 | Fetch a URL or search the web | The available web tool, or `curl` for a known URL |
 | Invoke a skill | Load the matching `SKILL.md` and follow it |
+| Read a `principle-*` leaf | Open the named sibling `SKILL.md` from the installed `poteto-mode` directory; leaves are excluded from implicit Codex discovery |
 | Dispatch a worker | `spawn_agent` when the session exposes it |
 | Wait for a worker | `wait_agent` |
+| Follow up or stop a worker | Use the session's documented follow-up, interrupt, or close action |
 | Track tasks | The active plan tool, or an uncommitted Markdown checklist |
 | Ask a fixed-choice question | The structured input tool when available, otherwise chat |
 
-Codex has no Claude `subagent_type`. For an ad hoc Jstack worker, instruct the
-worker to read `poteto-mode` in full before starting. For `no-comments`,
+Codex does not accept Claude `subagent_type`. Check the exposed spawn schema
+before supplying a role, context, model, or effort field. For an ad hoc Jstack
+worker, pass the absolute paths of `worker.md` and `SKILL.md` in `poteto-mode`.
+For `no-comments`,
 instruct the worker to read `references/agents/comment-sicko.md` first. If the
-session does not expose workers, perform the same review passes sequentially.
+session does not expose workers, perform exploratory passes sequentially and
+leave any required independent-review verdict pending.
 
 Use the session's model and reasoning settings unless the user or applicable
 repository instructions authorize an override. Upstream Claude role defaults
 do not themselves authorize changing a Codex model. If a review cannot use a
 diverse panel, report that limitation.
 
-Codex stores user skills in `~/.agents/skills/` and project skills in
-`.agents/skills/`. Each Jstack skill includes `agents/openai.yaml` for Codex
-presentation metadata.
+Use a context-free worker for a blind candidate or review when the host supports
+it, such as `fork_turns: "none"` or `fork_context: false`. Check which field the
+session actually exposes. Full-context forks may reject model overrides. Do not
+guess settings from a model name or copy fields from a different runtime.
+
+Worker dispatch already runs alongside the parent's turn. A wait can return for
+a message rather than completion. Read the returned status, collect the result,
+and check whether the worker or its children still own the worktree before
+committing from it. Follow-up messages and interruption have different effects;
+use the documented action instead of treating every message as a stop.
+
+For local CLI installations, shared user skills commonly live in
+`~/.agents/skills/` and project skills in `.agents/skills/`. In a managed client,
+use its skill-management workflow and provided skill root. Each Jstack skill
+includes `agents/openai.yaml` for Codex presentation metadata.
 
 ## Cursor
 
@@ -113,13 +132,15 @@ verification, invent worker results, or claim that an unsupported action ran.
 | `run` | Start the real application with native process tools and observe its output. |
 | Project UI driver | Use the installed browser or UI automation tool. Do not claim success without observing the result. |
 | `plugin-dev:skill-development` | Use the runtime's skill-authoring guidance and keep standard `name` and `description` frontmatter. |
-| `loop` | Use a native recurring task. If none exists, re-run the check manually at a stated cadence. |
+| `loop` | Use an authorized scheduler only after confirming that it can wake this session and run the needed commands. Otherwise repeat within the active turn and report the last observed state when it ends. |
 | `AskUserQuestion` | Use structured input when available, otherwise ask one concise question in chat. |
 
 ## Per-skill notes
 
-- `interrogate`, `arena`, `architect`, `how`, `why`, and `reflect` use
-  independent review passes. Use native workers or run each pass sequentially.
+- `interrogate` and `arena` use independent reviewers or candidates. `architect`
+  uses `arena` for large or contested designs, while `how` uses one source reader.
+  `why` and `reflect` can follow their current concise workflows without
+  rebuilding the removed reviewer panels.
 - `setup-jstack` must write model identifiers that the active runtime accepts.
   Put standing instructions in `CLAUDE.md` for Claude Code, `AGENTS.md` for
   Codex, Cursor rules or instructions for Cursor, or the runtime's documented
@@ -132,19 +153,38 @@ verification, invent worker results, or claim that an unsupported action ran.
   versions, assumptions, code mappings, and a demonstrated failing control.
 - `thermos` reads both reviewer definitions in `references/agents/` and
   combines their findings. Use native workers only when authorized; otherwise
-  perform the passes sequentially without claiming independence.
-- `babysit` needs a real recurring mechanism. If the runtime cannot schedule a
-  recheck, return the last observed state and a command the user can rerun.
+  perform the passes sequentially without claiming independence or satisfying
+  an independent-review gate.
+- `babysit`, Shipping, and Autonomous run distinguish active-turn polling from
+  a wake-up after the turn ends. A background process, sleep call, or goal record
+  alone does not prove that the agent will resume. Confirm that a scheduler can
+  return to this session with the required checkout, tools, and permissions.
+  If that cannot be established, continue bounded work during the active turn
+  and report the last observed state plus the resumption command. Do not cancel
+  an already authorized queued merge solely because wake-up is unavailable.
 - `recall`, `reflect`, `show-me-your-work`, and transcript-based playbooks must
   use only the active workspace's documented history location. Never scan
   another workspace's conversations.
 
+For Codex transcript files, select the current thread through the host's history
+API or documented index, including a replacement rollout after a revert. Do not
+choose by newest filename alone. Verify the recorded workspace before reading
+it, and report unavailable history instead of substituting another session.
+
+Resume checkpoints may be stored under Git's common directory, which can be
+outside a linked worktree's write permissions. Check the actual write result.
+Use an approved writable store or the host's permission workflow; never report
+a checkpoint as saved after a denied `begin` or `publish` operation.
+
 ## Vendored scripts
 
 `skills/poteto-mode/scripts/` contains Bun, Node.js, and shell programs. The
-orchestration and PR-watching tools require Bun and their pinned dependencies.
+PR-watching tools require Bun and their pinned dependencies.
 Review that tool's bootstrap before invoking it; installing dependencies needs
-the session's normal authorization. Other helpers may need `gh`, `jq`, or `rg`.
-`worktree-audit.mjs` reads Claude transcripts by default. Use the active
-runtime's workspace-scoped history and do not scan unrelated chats. No hooks,
-Pi extensions, or automatic routing are installed by this collection.
+the session's normal authorization. The bootstrap installs its runtime
+dependency in the user cache so read-only skill directories remain usable.
+Other helpers may need `gh`, `jq`, or `rg`. `watch-pr` supports REST reads when
+the session rejects GraphQL; see its bundled cloud-session reference before
+choosing transport. `worktree-audit.mjs` can inspect Claude, Codex, or Pi history.
+Keep reads workspace-scoped. No hooks, Pi extensions, or automatic routing are
+installed by this collection.

@@ -1,8 +1,8 @@
 {
   "schema": "vendored-agent-skills/v1",
   "upstream": "https://github.com/michael-denyer/pstack-claude",
-  "commit": "d88063f3355a5ecff0e6dbb890a11bab4b08bc2e",
-  "version": "0.9.130",
+  "commit": "12c312016126ccb7243fb2e8103580ffbb1e0dde",
+  "version": "0.9.177",
   "imported": [
     "architect",
     "arena",
@@ -55,6 +55,7 @@
     "principle-type-system-discipline",
     "recall",
     "reflect",
+    "reframe",
     "setup-jstack",
     "sharpen",
     "show-me-your-work",

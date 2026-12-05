@@ -1,12 +1,12 @@
 ---
 name: plan-arbiter
-description: "Compare, judge, or combine competing plans into one executable path."
+description: "Compare plans and choose one executable path."
 license: MIT
 compatibility: "Works in Claude Code, Codex, Cursor, and Agent Skills-compatible harnesses when the required host tools are available."
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: low
   capabilities: builderio,plan-review

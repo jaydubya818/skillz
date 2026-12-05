@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remix"
+  short_description: "Rebuild website effects with source comparisons"
+  default_prompt: "Use $remix for this task and return a verified result."

@@ -88,6 +88,52 @@ def test_core_provenance_preserves_known_upstreams():
     assert skills['greploop']['provenance']['source'].endswith('greptileai/skills')
     assert skills['unslop']['provenance']['source'].endswith('cursor/plugins/tree/main/pstack')
 
+
+@pytest.mark.parametrize('retained,revision', [
+    ({}, 'a' * 40),
+    ({'demo': {'commit': 'b' * 40}}, 'b' * 40),
+])
+def test_catalog_uses_each_skills_actual_source_revision(tmp_path, retained, revision):
+    import json
+    from myskills.catalog import provenance
+    vendor = tmp_path / 'vendor'
+    vendor.mkdir()
+    (vendor / 'source.json').write_text(json.dumps({
+        'upstream': 'https://github.com/example/skills', 'commit': 'a' * 40,
+        'imported': ['demo'], 'retained': retained,
+    }))
+    fields = {'metadata': {'source-commit': revision}}
+    assert provenance(tmp_path, 'demo', fields)['revision'] == revision
+
+
+@pytest.mark.parametrize('retained', [
+    [], {'demo': {}}, {'demo': {'commit': 'latest'}}, {'demo': {'commit': 12}},
+])
+def test_catalog_rejects_invalid_retained_source_receipts(tmp_path, retained):
+    import json
+    from myskills.catalog import provenance
+    vendor = tmp_path / 'vendor'
+    vendor.mkdir()
+    (vendor / 'source.json').write_text(json.dumps({
+        'upstream': 'https://github.com/example/skills', 'commit': 'a' * 40,
+        'imported': ['demo'], 'retained': retained,
+    }))
+    with pytest.raises(ValidationError, match='retained source'):
+        provenance(tmp_path, 'demo', {'metadata': {'source-commit': 'a' * 40}})
+
+
+def test_catalog_rejects_a_source_revision_not_matching_the_skill(tmp_path):
+    import json
+    from myskills.catalog import provenance
+    vendor = tmp_path / 'vendor'
+    vendor.mkdir()
+    (vendor / 'source.json').write_text(json.dumps({
+        'upstream': 'https://github.com/example/skills', 'commit': 'a' * 40,
+        'imported': ['demo'],
+    }))
+    with pytest.raises(ValidationError, match='source revision'):
+        provenance(tmp_path, 'demo', {'metadata': {'source-commit': 'b' * 40}})
+
 def test_export_is_reproducible_and_excludes_unhashed_artifacts(tmp_path):
     from io import BytesIO
     from zipfile import ZipFile

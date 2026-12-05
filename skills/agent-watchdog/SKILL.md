@@ -1,12 +1,12 @@
 ---
 name: agent-watchdog
-description: "Audit, monitor, compare, or repair another agent's session or PR when asked."
+description: "Audit or repair another agent's session or PR when asked."
 license: MIT
 compatibility: "Works in Claude Code, Codex, Cursor, and Agent Skills-compatible harnesses when the required host tools are available."
 metadata:
   author: Builder.io
   source: BuilderIO/skills
-  source-commit: f4f10b8d513476c24bd995ceac5294bcdd6ee15c
+  source-commit: d5f5b84927772e670ec500ed0f3210c25b422243
   owner: software-factory
   risk: medium
   capabilities: builderio,agent-review
