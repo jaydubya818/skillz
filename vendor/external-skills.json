@@ -160,6 +160,16 @@
       ]
     },
     {
+      "id": "blader_humanizer",
+      "repo": "https://github.com/blader/humanizer",
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "license": "MIT",
+      "note": "Overlaps with this collection's unslop skill, which stays canonical for repository prose, so humanizer is linked instead of vendored.",
+      "linked": [
+        {"name": "humanizer", "path": "skills/humanizer"}
+      ]
+    },
+    {
       "id": "neondatabase_mcp-server-neon",
       "repo": "https://github.com/neondatabase/mcp-server-neon",
       "commit": "9759f56072fad91e80e9e56ddf69a1f753906443",

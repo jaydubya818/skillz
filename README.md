@@ -726,7 +726,7 @@ After a refresh, review:
 
 Some skills work better from their own repositories than copied into this
 collection. [`vendor/external-skills.json`](vendor/external-skills.json) pins
-13 UI, UX, and Neon sources to reviewed commits, lists the skills to link for
+14 UI, UX, writing, and Neon sources to reviewed commits, lists the skills to link for
 each runtime, and records why the rest were left out. The skills stay in their
 upstream repositories, so this collection does not redistribute them.
 [`scripts/link_external_skills.py`](scripts/link_external_skills.py) applies
