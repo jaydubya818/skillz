@@ -1,0 +1,214 @@
+{
+  "schema": "linked-agent-skills/v1",
+  "reviewed_on": "2026-12-13",
+  "policy": "Referenced, not redistributed. scripts/link_external_skills.py clones each source at its reviewed commit outside this repository and links the listed skills into the runtime skill directories.",
+  "review_scope": "SKILL.md files and bundled scripts scanned for prompt-injection phrases, pipe-to-shell commands, credential paths, hidden Unicode, and network hosts. No behavioral qualification of individual scripts.",
+  "sources_dir": "~/Developer/skill-sources",
+  "targets": {
+    "claude": "~/.claude/skills",
+    "codex": "~/.agents/skills"
+  },
+  "sources": [
+    {
+      "id": "nextlevelbuilder_ui-ux-pro-max-skill",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "license": "MIT",
+      "linked": [
+        {"name": "ui-ux-pro-max", "path": ".claude/skills/ui-ux-pro-max"},
+        {"name": "ui-styling", "path": ".claude/skills/ui-styling"},
+        {"name": "design-system", "path": ".claude/skills/design-system"}
+      ],
+      "excluded": {
+        "design": "Logo generation calls paid third-party image APIs.",
+        "brand": "Brand and marketing work, outside UI and UX scope.",
+        "banner-design": "Marketing assets, outside UI and UX scope.",
+        "slides": "Outside UI and UX scope; a generic name that competes with deck workflows."
+      }
+    },
+    {
+      "id": "oil-oil_oil-ui",
+      "repo": "https://github.com/oil-oil/oil-ui",
+      "commit": "89ac14c63cfa73977912e0c837eaafd0a29a0752",
+      "license": "MIT",
+      "note": "Checks ui.oiloil.org for new versions and offers paid image credits. Set OIL_NO_UPDATE_CHECK=1 to stop the version check.",
+      "linked": [
+        {"name": "oil-ui", "path": "."},
+        {"name": "oil-motion-effect", "path": "skills/oil-motion-effect"}
+      ]
+    },
+    {
+      "id": "uxpilot-ai_frontend-design-skill",
+      "repo": "https://github.com/uxpilot-ai/frontend-design-skill",
+      "commit": "bb66c42c14385784d196b8b5c833946f082957f0",
+      "license": "Apache-2.0",
+      "note": "Needs the UX Pilot MCP server at https://mcp.uxpilot.net/mcp and a UX Pilot sign-in. Designs use account credits.",
+      "harnesses": ["claude"],
+      "linked": [
+        {"name": "ui-design", "path": "skills/ui-design"}
+      ]
+    },
+    {
+      "id": "hursh-shah_codex-design-skill",
+      "repo": "https://github.com/hursh-shah/codex-design-skill",
+      "commit": "796166cdbe27b9aac6e069d1825b8c9d3b0b1582",
+      "license": "none (no license file)",
+      "note": "Shares the name ui-design with the UX Pilot skill, so it is linked for Codex only.",
+      "harnesses": ["codex"],
+      "linked": [
+        {"name": "ui-design", "path": "ui-design"}
+      ]
+    },
+    {
+      "id": "ibelick_skills",
+      "repo": "https://github.com/ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT",
+      "linked": [
+        {"name": "baseline-ui", "path": "skills/baseline-ui"},
+        {"name": "improve-ui", "path": "skills/improve-ui"},
+        {"name": "fixing-accessibility", "path": "skills/fixing-accessibility"},
+        {"name": "fixing-motion-performance", "path": "skills/fixing-motion-performance"},
+        {"name": "fixing-metadata", "path": "skills/fixing-metadata"},
+        {"name": "create-design-md", "path": "skills/create-design-md"},
+        {"name": "extract-taste", "path": "skills/extract-taste"},
+        {"name": "refine-taste", "path": "skills/refine-taste"},
+        {"name": "component-canvas", "path": "skills/component-canvas"},
+        {"name": "create-canvas", "path": "skills/create-canvas"},
+        {"name": "device-frames", "path": "skills/device-frames"}
+      ],
+      "excluded": {
+        "ui-skills-root": "Fetches instructions from ui-skills.com at run time, so its content cannot be reviewed in advance.",
+        "session-reels": "Product media, outside UI and UX scope.",
+        "filming-software": "Product media, outside UI and UX scope.",
+        "photographing-software": "Product media, outside UI and UX scope."
+      }
+    },
+    {
+      "id": "anthropics_knowledge-work-plugins",
+      "repo": "https://github.com/anthropics/knowledge-work-plugins",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "license": "Apache-2.0",
+      "linked": [
+        {"name": "user-research", "path": "design/skills/user-research"},
+        {"name": "research-synthesis", "path": "design/skills/research-synthesis"},
+        {"name": "design-critique", "path": "design/skills/design-critique"},
+        {"name": "ux-copy", "path": "design/skills/ux-copy"},
+        {"name": "accessibility-review", "path": "design/skills/accessibility-review"},
+        {"name": "design-handoff", "path": "design/skills/design-handoff"}
+      ],
+      "excluded": {
+        "design-system": "Shares its name with the nextlevelbuilder design-system skill."
+      }
+    },
+    {
+      "id": "tommyjepsen_awesome-ux-skills",
+      "repo": "https://github.com/tommyjepsen/awesome-ux-skills",
+      "commit": "4e5d0925e1a0d34894734611b225205aa10e5a2f",
+      "license": "none (no license file)",
+      "layout": "flat-markdown",
+      "note": "Each skill is a single markdown file. The linker copies it into a generated SKILL.md directory under sources_dir/_generated.",
+      "linked": [
+        {"name": "accessibility", "path": "accessibility.md"},
+        {"name": "ai-governors", "path": "ai-governors.md"},
+        {"name": "ai-identifiers", "path": "ai-identifiers.md"},
+        {"name": "ai-inputs", "path": "ai-inputs.md"},
+        {"name": "ai-trust-builders", "path": "ai-trust-builders.md"},
+        {"name": "ai-tuners", "path": "ai-tuners.md"},
+        {"name": "ai-wayfinders", "path": "ai-wayfinders.md"},
+        {"name": "cognitive-load-conversion", "path": "cognitive-load-conversion.md"},
+        {"name": "craft", "path": "craft.md"},
+        {"name": "design-analysis", "path": "design-analysis.md"},
+        {"name": "dieter-rams-principles", "path": "dieter-rams-principles.md"},
+        {"name": "double-diamond", "path": "double-diamond.md"},
+        {"name": "empathy-mapping", "path": "empathy-mapping.md"},
+        {"name": "feature-prioritization", "path": "feature-prioritization.md"},
+        {"name": "general-design-review", "path": "general-design-review.md"},
+        {"name": "journey-mapping", "path": "journey-mapping.md"},
+        {"name": "like-wish-what-if", "path": "like-wish-what-if.md"},
+        {"name": "low-effort-high-reward", "path": "low-effort-high-reward.md"},
+        {"name": "persuasive-ux", "path": "persuasive-ux.md"},
+        {"name": "ux-heuristics-review", "path": "ux-heuristics-review.md"},
+        {"name": "ux-personas", "path": "ux-personas.md"},
+        {"name": "ux-research-methods", "path": "ux-research-methods.md"},
+        {"name": "ux-storyboard", "path": "ux-storyboard.md"}
+      ]
+    },
+    {
+      "id": "neondatabase_agent-skills",
+      "repo": "https://github.com/neondatabase/agent-skills",
+      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
+      "license": "Apache-2.0",
+      "note": "Pairs with the Neon MCP server at https://mcp.neon.tech/mcp. Scripts read NEON_API_KEY when a task needs the Neon API.",
+      "linked": [
+        {"name": "neon", "path": "skills/neon"},
+        {"name": "neon-postgres", "path": "skills/neon-postgres"},
+        {"name": "neon-auth", "path": "skills/neon-auth"},
+        {"name": "neon-functions", "path": "skills/neon-functions"},
+        {"name": "neon-ai-gateway", "path": "skills/neon-ai-gateway"},
+        {"name": "neon-object-storage", "path": "skills/neon-object-storage"},
+        {"name": "neon-realtime", "path": "skills/neon-realtime"}
+      ]
+    },
+    {
+      "id": "neondatabase_neon-for-agent-platforms",
+      "repo": "https://github.com/neondatabase/neon-for-agent-platforms",
+      "commit": "2b1dec731a82f927085175359561d8662f50ded1",
+      "license": "Apache-2.0",
+      "linked": [
+        {"name": "neon-postgres-agent-platforms", "path": "skills/neon-postgres-agent-platforms"}
+      ]
+    },
+    {
+      "id": "neondatabase_mcp-server-neon",
+      "repo": "https://github.com/neondatabase/mcp-server-neon",
+      "commit": "9759f56072fad91e80e9e56ddf69a1f753906443",
+      "license": "MIT",
+      "note": "Reference only. Its bundled skills are for contributors to the server; user-facing Neon skills come from neondatabase/agent-skills.",
+      "linked": []
+    },
+    {
+      "id": "bergside_awesome-design-skills",
+      "repo": "https://github.com/bergside/awesome-design-skills",
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "license": "MIT",
+      "note": "Reference only. 67 DESIGN.md style systems; linking all of them would crowd the skill listing budget.",
+      "linked": []
+    },
+    {
+      "id": "VoltAgent_awesome-claude-design",
+      "repo": "https://github.com/VoltAgent/awesome-claude-design",
+      "commit": "8f746b5bbb69cc7544fa850c126a71f754091951",
+      "license": "MIT",
+      "note": "Reference only. A README of DESIGN.md links for Claude Design; it contains no skills.",
+      "linked": []
+    },
+    {
+      "id": "ibelick_ui-skills",
+      "repo": "https://github.com/ibelick/ui-skills",
+      "commit": "bbe29a27eeddca76ed1a5759e74b523aa7a4aedc",
+      "license": "MIT",
+      "note": "Reference only. The ui-skills.com site and CLI; the skills themselves live in ibelick/skills.",
+      "linked": []
+    }
+  ],
+  "codex_to_claude": [
+    "frontend-design",
+    "design-taste-frontend",
+    "design-iterator",
+    "figma-design-sync",
+    "design-implementation-reviewer",
+    "gsap-core",
+    "gsap-frameworks",
+    "gsap-performance",
+    "gsap-plugins",
+    "gsap-react",
+    "gsap-scrolltrigger",
+    "gsap-timeline",
+    "gsap-utils",
+    "transitions-dev",
+    "transitions-polish",
+    "transitions-ui-generation"
+  ],
+  "codex_skills_dir": "~/.codex/skills"
+}

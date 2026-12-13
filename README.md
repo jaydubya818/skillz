@@ -722,6 +722,40 @@ After a refresh, review:
 5. external-write and approval boundaries
 6. package tests and Mission Control lint scores
 
+## Linked external skills
+
+Some skills work better from their own repositories than copied into this
+collection. [`vendor/external-skills.json`](vendor/external-skills.json) pins
+13 UI, UX, and Neon sources to reviewed commits, lists the skills to link for
+each runtime, and records why the rest were left out. The skills stay in their
+upstream repositories, so this collection does not redistribute them.
+[`scripts/link_external_skills.py`](scripts/link_external_skills.py) applies
+the manifest:
+
+```bash
+python3 scripts/link_external_skills.py --dry-run
+python3 scripts/link_external_skills.py
+```
+
+The linker:
+
+- clones each source into `~/Developer/skill-sources` at its pinned commit
+- links skills into `~/.claude/skills` for Claude Code and `~/.agents/skills`
+  for Codex
+- links the listed Codex-only design skills from `~/.codex/skills` into Claude
+  Code when they are installed
+- never replaces an existing skill with the same name
+- leaves a source unlinked when its clone has moved off the reviewed commit
+- exits nonzero when anything needs attention
+
+To update a source, review the upstream changes, check out the new commit in
+its clone, change `commit` in the manifest, and run the linker again.
+
+The Neon skills pair with the Neon MCP server at `https://mcp.neon.tech/mcp`.
+The UX Pilot `ui-design` skill needs the UX Pilot MCP server at
+`https://mcp.uxpilot.net/mcp`. The linker does not configure MCP servers or
+sign in to them.
+
 ## Repository structure
 
 ```text
@@ -737,6 +771,7 @@ skillz/
 ├── scripts/
 │   ├── check_release.py           # Release-version gate
 │   ├── install_skills.py          # Conflict-safe runtime installer
+│   ├── link_external_skills.py    # Pinned links to outside skill repositories
 │   ├── vendor_builderio.py        # Reproducible Builder.io import
 │   └── vendor_jstack.py           # Reproducible Jstack build
 ├── skills/

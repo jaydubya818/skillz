@@ -47,6 +47,12 @@ apply one blanket license to every directory.
 - Skills originating in
   [`michaelshimeles/skills`](https://github.com/michaelshimeles/skills) retain
   their source history and any license included with the source skill.
+- The skills listed in
+  [`vendor/external-skills.json`](vendor/external-skills.json) are not part of
+  this repository. The linker clones them from their upstream repositories
+  under each upstream's own terms, which the manifest records.
+  `tommyjepsen/awesome-ux-skills` and `hursh-shah/codex-design-skill` ship no
+  license file, so do not redistribute their content.
 
 Files without an explicit license notice remain subject to their respective
 copyright holders' rights. Consult the named source and bundled license before
